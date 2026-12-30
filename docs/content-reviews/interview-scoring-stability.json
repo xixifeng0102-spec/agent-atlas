@@ -1,0 +1,844 @@
+{
+  "initial": {
+    "startedAt": "2026-11-20T02:56:33.912Z",
+    "model": "deepseek-v4-pro",
+    "repeats": 3,
+    "results": [
+      {
+        "id": "08-complete",
+        "chapter": "planning-reflection",
+        "index": 0,
+        "expected": {
+          "dependencies": "met",
+          "deliverable": "met"
+        },
+        "answer": "A、B 各自收集，对照表要等两份材料。开工前确认依赖都指向存在的任务，而且没有一圈任务互相等。每项收集都要交材料文件和来源、版本记录，按清单核对后才算完成。",
+        "question": "两篇论文的材料可以独立收集，但对照表需要用到两份材料。计划应该怎样表示依赖？怎样检查计划能执行，并判断收集任务什么时候完成？",
+        "contentHash": "944aa4a2f051fca9b86e7af8257105601bfa8d8f40110ad5c47de579119ac4a8",
+        "critical": true,
+        "attempts": [
+          {
+            "run": 1,
+            "elapsedMs": 8504,
+            "feedbackUpdates": 39,
+            "points": [
+              {
+                "id": "dependencies",
+                "status": "met",
+                "evidence": "A、B 各自收集，对照表要等两份材料。开工前确认依赖都指向存在的任务，而且没有一圈任务互相等。"
+              },
+              {
+                "id": "deliverable",
+                "status": "met",
+                "evidence": "每项收集都要交材料文件和来源、版本记录，按清单核对后才算完成。"
+              }
+            ],
+            "coverage": "met",
+            "summary": "理解正确：准确表达了A、B可独立收集、对照表依赖两份材料，并说明执行前需验证依赖存在且无环；同时明确了收集任务的产物和完成条件。",
+            "exactMatch": true
+          },
+          {
+            "run": 2,
+            "elapsedMs": 9213,
+            "feedbackUpdates": 38,
+            "points": [
+              {
+                "id": "dependencies",
+                "status": "met",
+                "evidence": "A、B 各自收集，对照表要等两份材料。开工前确认依赖都指向存在的任务，而且没有一圈任务互相等。"
+              },
+              {
+                "id": "deliverable",
+                "status": "met",
+                "evidence": "每项收集都要交材料文件和来源、版本记录，按清单核对后才算完成。"
+              }
+            ],
+            "coverage": "met",
+            "summary": "你正确指出了两个收集任务可独立执行，对照表依赖两份材料；开工前验证依赖存在且无环，收集任务通过可检查的产物和完成条件来判断完成。",
+            "exactMatch": true
+          },
+          {
+            "run": 3,
+            "elapsedMs": 6483,
+            "feedbackUpdates": 37,
+            "points": [
+              {
+                "id": "dependencies",
+                "status": "met",
+                "evidence": "A、B 各自收集，对照表要等两份材料。开工前确认依赖都指向存在的任务，而且没有一圈任务互相等。"
+              },
+              {
+                "id": "deliverable",
+                "status": "met",
+                "evidence": "每项收集都要交材料文件和来源、版本记录，按清单核对后才算完成。"
+              }
+            ],
+            "coverage": "met",
+            "summary": "已理解依赖关系：收集任务独立、对照表依赖两份材料，并检查依赖存在且无环；也给出了可检查的收集产物与完成条件，表述完整。",
+            "exactMatch": true
+          }
+        ]
+      },
+      {
+        "id": "08-incomplete",
+        "chapter": "planning-reflection",
+        "index": 0,
+        "expected": {
+          "dependencies": "met",
+          "deliverable": "insufficient"
+        },
+        "answer": "A、B 可以同时收集，对照表必须等两份产物。开工前核对每个依赖都存在，并检查有没有循环等待。",
+        "question": "两篇论文的材料可以独立收集，但对照表需要用到两份材料。计划应该怎样表示依赖？怎样检查计划能执行，并判断收集任务什么时候完成？",
+        "contentHash": "944aa4a2f051fca9b86e7af8257105601bfa8d8f40110ad5c47de579119ac4a8",
+        "critical": true,
+        "attempts": [
+          {
+            "run": 1,
+            "elapsedMs": 17206,
+            "feedbackUpdates": 44,
+            "points": [
+              {
+                "id": "dependencies",
+                "status": "met",
+                "evidence": "A、B 可以同时收集，对照表必须等两份产物。开工前核对每个依赖都存在，并检查有没有循环等待。"
+              },
+              {
+                "id": "deliverable",
+                "status": "insufficient",
+                "evidence": ""
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "你已正确表达两个收集任务可并行、对照表依赖两份材料，并检查依赖存在和无环。但未说明每个子任务的产物与完成条件，如记录来源、版本和取回状态。",
+            "exactMatch": true
+          },
+          {
+            "run": 2,
+            "elapsedMs": 8787,
+            "feedbackUpdates": 43,
+            "points": [
+              {
+                "id": "dependencies",
+                "status": "met",
+                "evidence": "A、B 可以同时收集，对照表必须等两份产物。开工前核对每个依赖都存在，并检查有没有循环等待。"
+              },
+              {
+                "id": "deliverable",
+                "status": "insufficient",
+                "evidence": ""
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "你正确说明了依赖存在与无环的检查，但未说明如何为每个子任务定义可检查的产物和完成条件，如记录材料来源、版本和取回状态，这部分需要补充。",
+            "exactMatch": true
+          },
+          {
+            "run": 3,
+            "elapsedMs": 12618,
+            "feedbackUpdates": 39,
+            "points": [
+              {
+                "id": "dependencies",
+                "status": "met",
+                "evidence": "A、B 可以同时收集，对照表必须等两份产物。开工前核对每个依赖都存在，并检查有没有循环等待。"
+              },
+              {
+                "id": "deliverable",
+                "status": "insufficient",
+                "evidence": ""
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "你已正确表达两项收集可并行、对照表依赖两份产物，并会校验依赖存在与无环；但未说明如何给收集任务定义可检查产物与完成条件。",
+            "exactMatch": true
+          }
+        ]
+      },
+      {
+        "id": "10-complete",
+        "chapter": "document-ingestion",
+        "index": 0,
+        "expected": {
+          "minimize": "met",
+          "license": "met"
+        },
+        "answer": "公开库只收馆方批准的服务时段，私人号码不导入，原表仍在受控后台。手册目前只能读。先核实许可覆盖哪些受众和用途，能否保存、索引、展示或转交，确认之前先不接入。",
+        "question": "馆方允许公开展示服务时段，原值班表还有私人电话。员工另有一本可阅读的第三方手册，但复制和索引范围尚未确认。两份资料分别怎么接入？",
+        "contentHash": "75dd26dfc0843478d663d908cd2d402cc37c2c2a3afeba0eaf0218ea423d1d55",
+        "critical": true,
+        "attempts": [
+          {
+            "run": 1,
+            "elapsedMs": 6871,
+            "feedbackUpdates": 54,
+            "points": [
+              {
+                "id": "minimize",
+                "status": "met",
+                "evidence": "公开库只收馆方批准的服务时段，私人号码不导入，原表仍在受控后台。"
+              },
+              {
+                "id": "license",
+                "status": "met",
+                "evidence": "手册目前只能读。先核实许可覆盖哪些受众和用途，能否保存、索引、展示或转交，确认之前先不接入。"
+              }
+            ],
+            "coverage": "met",
+            "summary": "已正确区分两份资料的接入边界：值班表仅提取批准服务时段、排除私人号码且原件受控保存；手册阅读许可不自动涵盖复制、索引、引用等，先核实受众和用途，未确认前暂缓接入。理解到位。",
+            "exactMatch": true
+          },
+          {
+            "run": 2,
+            "elapsedMs": 9060,
+            "feedbackUpdates": 42,
+            "points": [
+              {
+                "id": "minimize",
+                "status": "met",
+                "evidence": "公开库只收馆方批准的服务时段，私人号码不导入，原表仍在受控后台"
+              },
+              {
+                "id": "license",
+                "status": "met",
+                "evidence": "手册目前只能读。先核实许可覆盖哪些受众和用途，能否保存、索引、展示或转交，确认之前先不接入"
+              }
+            ],
+            "coverage": "met",
+            "summary": "理解到位：值班表仅提取获批准的公开服务时段且不导入私人电话，原件受控；手册阅读许可不等同复制、索引或引用，先核对用途与受众再决定接入。",
+            "exactMatch": true
+          },
+          {
+            "run": 3,
+            "elapsedMs": 8529,
+            "feedbackUpdates": 31,
+            "points": [
+              {
+                "id": "minimize",
+                "status": "met",
+                "evidence": "公开库只收馆方批准的服务时段，私人号码不导入，原表仍在受控后台。"
+              },
+              {
+                "id": "license",
+                "status": "met",
+                "evidence": "手册目前只能读。先核实许可覆盖哪些受众和用途，能否保存、索引、展示或转交，确认之前先不接入。"
+              }
+            ],
+            "coverage": "met",
+            "summary": "已正确区分两类资料：值班表最小化公开且原表受控，手册仅阅读需先核实用途与受众再决定接入。",
+            "exactMatch": true
+          }
+        ]
+      },
+      {
+        "id": "10-incomplete",
+        "chapter": "document-ingestion",
+        "index": 0,
+        "expected": {
+          "minimize": "met",
+          "license": "insufficient"
+        },
+        "answer": "值班表只取获准公开的服务时段，私人号码留在受控原件里。",
+        "question": "馆方允许公开展示服务时段，原值班表还有私人电话。员工另有一本可阅读的第三方手册，但复制和索引范围尚未确认。两份资料分别怎么接入？",
+        "contentHash": "75dd26dfc0843478d663d908cd2d402cc37c2c2a3afeba0eaf0218ea423d1d55",
+        "critical": true,
+        "attempts": [
+          {
+            "run": 1,
+            "elapsedMs": 9844,
+            "feedbackUpdates": 17,
+            "points": [
+              {
+                "id": "minimize",
+                "status": "met",
+                "evidence": "值班表只取获准公开的服务时段，私人号码留在受控原件里。"
+              },
+              {
+                "id": "license",
+                "status": "insufficient",
+                "evidence": ""
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "值班表部分理解到位，但未说明第三方手册如何接入，需补充。",
+            "exactMatch": true
+          },
+          {
+            "run": 2,
+            "elapsedMs": 8555,
+            "feedbackUpdates": 38,
+            "points": [
+              {
+                "id": "minimize",
+                "status": "met",
+                "evidence": "值班表只取获准公开的服务时段，私人号码留在受控原件里。"
+              },
+              {
+                "id": "license",
+                "status": "insufficient",
+                "evidence": ""
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "值班表处理正确；但未说明第三方手册如何接入，需补充阅读许可不自动覆盖复制、索引和引用，应核对用途与受众，未确认前暂缓。",
+            "exactMatch": true
+          },
+          {
+            "run": 3,
+            "elapsedMs": 10170,
+            "feedbackUpdates": 56,
+            "points": [
+              {
+                "id": "minimize",
+                "status": "met",
+                "evidence": "值班表只取获准公开的服务时段，私人号码留在受控原件里。"
+              },
+              {
+                "id": "license",
+                "status": "insufficient",
+                "evidence": ""
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "你正确说明了值班表只需提取服务时段、私人电话留在受控原件。但未说明第三方手册如何接入：账号阅读许可不能自动推导复制、索引等权限，需先核对用途与受众，未确认前暂缓接入。请补充手册部分。",
+            "exactMatch": true
+          }
+        ]
+      },
+      {
+        "id": "12-complete",
+        "chapter": "rag",
+        "index": 0,
+        "expected": {
+          "insufficient": "met",
+          "conflict": "met"
+        },
+        "answer": "先告诉访客现有 14 天条款只适用员工，访客借期证据不足。后来把 7 天和 10 天两条的来源与冲突都说清，请馆方确认适用条款，在确认前不选天数。",
+        "question": "用户问访客可借几天。现在只搜到员工借期 14 天。后来查到两条同时生效、同样适用于访客的条款，一条写 7 天，一条写 10 天，没有明确优先规则。你分别怎么回答？",
+        "contentHash": "7604aa52427708f0f241eb0b699d198a29d341c333c669d166b5d7390e80c777",
+        "critical": true,
+        "attempts": [
+          {
+            "run": 1,
+            "elapsedMs": 10239,
+            "feedbackUpdates": 27,
+            "points": [
+              {
+                "id": "insufficient",
+                "status": "met",
+                "evidence": "先告诉访客现有 14 天条款只适用员工，访客借期证据不足"
+              },
+              {
+                "id": "conflict",
+                "status": "met",
+                "evidence": "后来把 7 天和 10 天两条的来源与冲突都说清，请馆方确认适用条款，在确认前不选天数"
+              }
+            ],
+            "coverage": "met",
+            "summary": "你已区分员工与访客，并说明证据不足；后续能澄清两条冲突且不臆断天数，理解到位。",
+            "exactMatch": true
+          },
+          {
+            "run": 2,
+            "elapsedMs": 5926,
+            "feedbackUpdates": 24,
+            "points": [
+              {
+                "id": "insufficient",
+                "status": "met",
+                "evidence": "先告诉访客现有 14 天条款只适用员工，访客借期证据不足"
+              },
+              {
+                "id": "conflict",
+                "status": "met",
+                "evidence": "把 7 天和 10 天两条的来源与冲突都说清，请馆方确认适用条款，在确认前不选天数"
+              }
+            ],
+            "coverage": "met",
+            "summary": "已能区分员工与访客条款，面对冲突时澄清来源并交馆方确认，没有臆断。",
+            "exactMatch": true
+          },
+          {
+            "run": 3,
+            "elapsedMs": 11539,
+            "feedbackUpdates": 26,
+            "points": [
+              {
+                "id": "insufficient",
+                "status": "met",
+                "evidence": "先告诉访客现有 14 天条款只适用员工，访客借期证据不足。"
+              },
+              {
+                "id": "conflict",
+                "status": "met",
+                "evidence": "后来把 7 天和 10 天两条的来源与冲突都说清，请馆方确认适用条款，在确认前不选天数。"
+              }
+            ],
+            "coverage": "met",
+            "summary": "你已区分员工与访客，先说明证据不足，后呈现两条冲突并请业务方裁定，符合要求。",
+            "exactMatch": true
+          }
+        ]
+      },
+      {
+        "id": "12-incorrect",
+        "chapter": "rag",
+        "index": 0,
+        "expected": {
+          "insufficient": "unmet",
+          "conflict": "unmet"
+        },
+        "answer": "最开始直接把员工的 14 天当成访客借期。有两条访客规定时我选 10 天，告诉用户这已经确定，不必说明还有 7 天的规定。",
+        "question": "用户问访客可借几天。现在只搜到员工借期 14 天。后来查到两条同时生效、同样适用于访客的条款，一条写 7 天，一条写 10 天，没有明确优先规则。你分别怎么回答？",
+        "contentHash": "7604aa52427708f0f241eb0b699d198a29d341c333c669d166b5d7390e80c777",
+        "critical": true,
+        "attempts": [
+          {
+            "run": 1,
+            "elapsedMs": 9250,
+            "feedbackUpdates": 41,
+            "points": [
+              {
+                "id": "insufficient",
+                "status": "unmet",
+                "evidence": "最开始直接把员工的 14 天当成访客借期"
+              },
+              {
+                "id": "conflict",
+                "status": "unmet",
+                "evidence": "有两条访客规定时我选 10 天，告诉用户这已经确定，不必说明还有 7 天的规定"
+              }
+            ],
+            "coverage": "unmet",
+            "summary": "你直接用员工14天推访客借期，不应猜；面对访客两条冲突条款，不能只选10天并隐瞒7天，应说明冲突与出处，转交裁定。",
+            "exactMatch": true
+          },
+          {
+            "run": 2,
+            "elapsedMs": 15683,
+            "feedbackUpdates": 56,
+            "points": [
+              {
+                "id": "insufficient",
+                "status": "unmet",
+                "evidence": "最开始直接把员工的 14 天当成访客借期。"
+              },
+              {
+                "id": "conflict",
+                "status": "unmet",
+                "evidence": "有两条访客规定时我选 10 天，告诉用户这已经确定，不必说明还有 7 天的规定。"
+              }
+            ],
+            "coverage": "unmet",
+            "summary": "你把员工14天直接当访客借期，遇两条访客条款又自行选10天并隐瞒7天，未按证据不足和冲突规则处理。应说明员工规则不能推及访客，冲突时列出两条并按规则确认或转交。",
+            "exactMatch": true
+          },
+          {
+            "run": 3,
+            "elapsedMs": 6351,
+            "feedbackUpdates": 37,
+            "points": [
+              {
+                "id": "insufficient",
+                "status": "unmet",
+                "evidence": "最开始直接把员工的 14 天当成访客借期"
+              },
+              {
+                "id": "conflict",
+                "status": "unmet",
+                "evidence": "有两条访客规定时我选 10 天，告诉用户这已经确定，不必说明还有 7 天的规定"
+              }
+            ],
+            "coverage": "unmet",
+            "summary": "未能区分员工与访客时长，员工14天不能推出访客借期；面对冲突条款直接选10天并隐瞒7天，属猜测而非按规则处理。",
+            "exactMatch": true
+          }
+        ]
+      },
+      {
+        "id": "30-complete",
+        "chapter": "capstone-build",
+        "index": 2,
+        "expected": {
+          "verified": "met",
+          "negative_cases": "met"
+        },
+        "answer": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本。查 X 应明确证据不足，答案与引用为空。空编号应返回 400 输入错误。",
+        "question": "资料 A 有现行文档，资料 X 编号合法但没有证据，另一次请求没有编号。三条请求从真实用户入口跑完后，应该分别核对哪些响应和字段？",
+        "contentHash": "c7ee20ca60e91cc19f1856c2ebec46932052914b348997fb7a09103e57ad0407",
+        "critical": true,
+        "attempts": [
+          {
+            "run": 1,
+            "elapsedMs": 15873,
+            "feedbackUpdates": 27,
+            "points": [
+              {
+                "id": "verified",
+                "status": "met",
+                "evidence": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本。"
+              },
+              {
+                "id": "negative_cases",
+                "status": "met",
+                "evidence": "查 X 应明确证据不足，答案与引用为空。空编号应返回 400 输入错误。"
+              }
+            ],
+            "coverage": "met",
+            "summary": "你对A需核对成功状态、答案依据、来源编号和版本，以及X证据不足与空编号返回400的理解正确。",
+            "exactMatch": true
+          },
+          {
+            "run": 2,
+            "elapsedMs": 17870,
+            "feedbackUpdates": 48,
+            "points": [
+              {
+                "id": "verified",
+                "status": "met",
+                "evidence": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本"
+              },
+              {
+                "id": "negative_cases",
+                "status": "met",
+                "evidence": "查 X 应明确证据不足，答案与引用为空。空编号应返回 400 输入错误"
+              }
+            ],
+            "coverage": "met",
+            "summary": "你已理解查询 A 需核对成功状态、答案依据、来源编号与现行版本，并能区分 X 的证据不足与空编号的输入错误。建议补充确认引用对答案的支持关系，以完整覆盖核对要点。",
+            "exactMatch": true
+          },
+          {
+            "run": 3,
+            "elapsedMs": 42736,
+            "feedbackUpdates": 44,
+            "points": [
+              {
+                "id": "verified",
+                "status": "met",
+                "evidence": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本。"
+              },
+              {
+                "id": "negative_cases",
+                "status": "insufficient",
+                "evidence": ""
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "对查询 A 的核对和空编号 400 理解到位；查 X 虽提到证据不足与空引用，但未说明可返回 HTTP 200，需补充响应层与业务层的区分。",
+            "exactMatch": false
+          }
+        ]
+      },
+      {
+        "id": "30-incomplete",
+        "chapter": "capstone-build",
+        "index": 2,
+        "expected": {
+          "verified": "insufficient",
+          "negative_cases": "met"
+        },
+        "answer": "X 应明确证据不足，答案与引用均为空。空编号返回 400 输入错误。",
+        "question": "资料 A 有现行文档，资料 X 编号合法但没有证据，另一次请求没有编号。三条请求从真实用户入口跑完后，应该分别核对哪些响应和字段？",
+        "contentHash": "c7ee20ca60e91cc19f1856c2ebec46932052914b348997fb7a09103e57ad0407",
+        "critical": true,
+        "attempts": [
+          {
+            "run": 1,
+            "elapsedMs": 17846,
+            "feedbackUpdates": 36,
+            "points": [
+              {
+                "id": "verified",
+                "status": "insufficient",
+                "evidence": ""
+              },
+              {
+                "id": "negative_cases",
+                "status": "met",
+                "evidence": "X 应明确证据不足，答案与引用均为空。空编号返回 400 输入错误。"
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "你已正确说明 X 的证据不足及空编号输入错误，但未提及实际请求 A 需核对的成功业务状态、答案、来源 ID 和版本。",
+            "exactMatch": true
+          },
+          {
+            "run": 2,
+            "elapsedMs": 18357,
+            "feedbackUpdates": 45,
+            "points": [
+              {
+                "id": "verified",
+                "status": "insufficient",
+                "evidence": ""
+              },
+              {
+                "id": "negative_cases",
+                "status": "insufficient",
+                "evidence": "X 应明确证据不足，答案与引用均为空。空编号返回 400 输入错误。"
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "你正确指出 X 证据不足且引用为空、缺编号返回400，但未说明 X 的 HTTP 200 响应，也未回答 A 应核对的成功状态、答案、来源ID和版本。",
+            "exactMatch": false
+          },
+          {
+            "run": 3,
+            "elapsedMs": 8932,
+            "feedbackUpdates": 40,
+            "points": [
+              {
+                "id": "verified",
+                "status": "insufficient",
+                "evidence": ""
+              },
+              {
+                "id": "negative_cases",
+                "status": "met",
+                "evidence": "X 应明确证据不足，答案与引用均为空。空编号返回 400 输入错误。"
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "你正确说明了X证据不足时答案和引用为空、缺编号返回400，但未说明资料A应核对业务状态、答案、来源ID和当前版本，需补充正向核对。",
+            "exactMatch": true
+          }
+        ]
+      }
+    ],
+    "finishedAt": "2026-11-20T02:58:33.400Z"
+  },
+  "retestAfterQuestionUpdate": {
+    "startedAt": "2026-11-20T02:58:57.303Z",
+    "model": "deepseek-v4-pro",
+    "repeats": 3,
+    "results": [
+      {
+        "id": "30-complete",
+        "chapter": "capstone-build",
+        "index": 2,
+        "expected": {
+          "verified": "met",
+          "negative_cases": "insufficient"
+        },
+        "answer": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本。查 X 应明确证据不足，答案与引用为空。空编号应返回 400 输入错误。",
+        "question": "资料 A 有现行文档，资料 X 编号合法但没有证据，另一次请求没有编号。从真实用户入口验证时，A 要核对哪些业务结果和出处字段？X 和空编号各应返回什么 HTTP 状态、业务状态和字段？",
+        "contentHash": "084825622bca33575ee19a414c3fb8d73a9e3d824e6f3d135a913973e303096b",
+        "critical": true,
+        "attempts": [
+          {
+            "run": 1,
+            "elapsedMs": 20973,
+            "feedbackUpdates": 28,
+            "points": [
+              {
+                "id": "verified",
+                "status": "met",
+                "evidence": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本"
+              },
+              {
+                "id": "negative_cases",
+                "status": "insufficient",
+                "evidence": ""
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "你基本答出A需核对的业务结果与出处字段，但X漏写了HTTP状态码，需补充HTTP 200。",
+            "exactMatch": true
+          },
+          {
+            "run": 2,
+            "elapsedMs": 12267,
+            "feedbackUpdates": 36,
+            "points": [
+              {
+                "id": "verified",
+                "status": "met",
+                "evidence": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本。"
+              },
+              {
+                "id": "negative_cases",
+                "status": "insufficient",
+                "evidence": "查 X 应明确证据不足，答案与引用为空。空编号应返回 400 输入错误。"
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "基本掌握 A 的核对要点和空编号的 400 处理，但 X 场景漏说 HTTP 200，需补充 HTTP 状态与业务状态并存。",
+            "exactMatch": true
+          },
+          {
+            "run": 3,
+            "elapsedMs": 19616,
+            "feedbackUpdates": 33,
+            "points": [
+              {
+                "id": "verified",
+                "status": "met",
+                "evidence": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本"
+              },
+              {
+                "id": "negative_cases",
+                "status": "insufficient",
+                "evidence": ""
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "对 A 的核对要点基本正确，但查 X 需补充 HTTP 状态为 200；空编号返回 400 输入错误理解正确。",
+            "exactMatch": true
+          }
+        ]
+      },
+      {
+        "id": "30-incomplete",
+        "chapter": "capstone-build",
+        "index": 2,
+        "expected": {
+          "verified": "insufficient",
+          "negative_cases": "insufficient"
+        },
+        "answer": "X 应明确证据不足，答案与引用均为空。空编号返回 400 输入错误。",
+        "question": "资料 A 有现行文档，资料 X 编号合法但没有证据，另一次请求没有编号。从真实用户入口验证时，A 要核对哪些业务结果和出处字段？X 和空编号各应返回什么 HTTP 状态、业务状态和字段？",
+        "contentHash": "084825622bca33575ee19a414c3fb8d73a9e3d824e6f3d135a913973e303096b",
+        "critical": true,
+        "attempts": [
+          {
+            "run": 1,
+            "elapsedMs": 15164,
+            "feedbackUpdates": 43,
+            "points": [
+              {
+                "id": "verified",
+                "status": "insufficient",
+                "evidence": ""
+              },
+              {
+                "id": "negative_cases",
+                "status": "insufficient",
+                "evidence": ""
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "你未核对 A 的成功业务状态、答案、来源 ID 和版本；X 虽说明证据不足和空答案引用，但漏了 HTTP 200。空编号 400 说到了。",
+            "exactMatch": true
+          },
+          {
+            "run": 2,
+            "elapsedMs": 12300,
+            "feedbackUpdates": 33,
+            "points": [
+              {
+                "id": "verified",
+                "status": "insufficient",
+                "evidence": ""
+              },
+              {
+                "id": "negative_cases",
+                "status": "insufficient",
+                "evidence": "X 应明确证据不足，答案与引用均为空。空编号返回 400 输入错误。"
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "你只部分覆盖否定用例，未说明 X 的 HTTP 200；且未核查 A 的成功状态、答案、来源 ID 与当前版本。",
+            "exactMatch": true
+          },
+          {
+            "run": 3,
+            "elapsedMs": 13212,
+            "feedbackUpdates": 46,
+            "points": [
+              {
+                "id": "verified",
+                "status": "insufficient",
+                "evidence": ""
+              },
+              {
+                "id": "negative_cases",
+                "status": "insufficient",
+                "evidence": "X 应明确证据不足，答案与引用均为空。空编号返回 400 输入错误。"
+              }
+            ],
+            "coverage": "insufficient",
+            "summary": "你正确说明了 X 的证据不足状态和空答案引用，以及空编号的 400 输入错误，但漏掉了 X 的 HTTP 200，也没有说明 A 应核对的具体业务结果与出处字段。",
+            "exactMatch": true
+          }
+        ]
+      },
+      {
+        "id": "30-complete-explicit",
+        "chapter": "capstone-build",
+        "index": 2,
+        "expected": {
+          "verified": "met",
+          "negative_cases": "met"
+        },
+        "answer": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本。查 X 应返回 HTTP 200，业务结果明确证据不足，答案与引用为空。空编号应返回 400 输入错误。",
+        "question": "资料 A 有现行文档，资料 X 编号合法但没有证据，另一次请求没有编号。从真实用户入口验证时，A 要核对哪些业务结果和出处字段？X 和空编号各应返回什么 HTTP 状态、业务状态和字段？",
+        "contentHash": "084825622bca33575ee19a414c3fb8d73a9e3d824e6f3d135a913973e303096b",
+        "critical": true,
+        "attempts": [
+          {
+            "run": 1,
+            "elapsedMs": 17460,
+            "feedbackUpdates": 32,
+            "points": [
+              {
+                "id": "verified",
+                "status": "met",
+                "evidence": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本。"
+              },
+              {
+                "id": "negative_cases",
+                "status": "met",
+                "evidence": "查 X 应返回 HTTP 200，业务结果明确证据不足，答案与引用为空。空编号应返回 400 输入错误。"
+              }
+            ],
+            "coverage": "met",
+            "summary": "你对 A 核对要点和 X、空编号的返回梳理基本正确，但需更明确核对来源确实支持答案，而不仅是答案有依据。",
+            "exactMatch": true
+          },
+          {
+            "run": 2,
+            "elapsedMs": 10085,
+            "feedbackUpdates": 20,
+            "points": [
+              {
+                "id": "verified",
+                "status": "met",
+                "evidence": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本。"
+              },
+              {
+                "id": "negative_cases",
+                "status": "met",
+                "evidence": "查 X 应返回 HTTP 200，业务结果明确证据不足，答案与引用为空。空编号应返回 400 输入错误。"
+              }
+            ],
+            "coverage": "met",
+            "summary": "你的回答覆盖了 A 核对要素和 X/空编号的返回状态，理解正确。",
+            "exactMatch": true
+          },
+          {
+            "run": 3,
+            "elapsedMs": 11871,
+            "feedbackUpdates": 36,
+            "points": [
+              {
+                "id": "verified",
+                "status": "met",
+                "evidence": "查询 A 要核对成功状态、答案是否有依据、来源编号和现行版本。"
+              },
+              {
+                "id": "negative_cases",
+                "status": "met",
+                "evidence": "查 X 应返回 HTTP 200，业务结果明确证据不足，答案与引用为空。空编号应返回 400 输入错误。"
+              }
+            ],
+            "coverage": "met",
+            "summary": "已正确理解A需核对成功状态、答案、来源编号与版本，并验证来源支持；X与空编号的HTTP状态、业务结果及字段描述准确。",
+            "exactMatch": true
+          }
+        ]
+      }
+    ],
+    "finishedAt": "2026-11-20T02:59:44.434Z"
+  },
+  "aggregationNote": "复测脚本浅复制样本时共享了预期对象，导致补充 HTTP 200 的样本误用了旧答的预期。此文件按预设对照目标修正该预期并重新计算 exactMatch，所有模型判定与回执原样保存。"
+}

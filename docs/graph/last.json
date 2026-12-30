@@ -1,0 +1,1776 @@
+{
+  "schema_version": 1,
+  "label": "初始基线：31 核心章与第 05 章样稿",
+  "captured_at": "2026-10-31T10:12:16+00:00",
+  "fingerprint": "819aef505db13273f41731bfcf13cad742e8eac8a410cfec2621fa2fb5c45d66",
+  "nodes": [
+    {
+      "id": "agent-overview",
+      "number": "01",
+      "title": "Agent 是什么，何时需要它",
+      "kind": "core",
+      "goal": "判断一个任务需要普通模型调用、固定工作流还是自主 Agent，并说明依据。",
+      "sections": [
+        {
+          "title": "模型、应用与环境",
+          "file": "model-app-environment.md",
+          "scope": "一次任务中三者各自的角色；Agent 是\"模型＋工具＋循环＋环境\"的组合，不是单次调用。"
+        },
+        {
+          "title": "固定流程与自主决策",
+          "file": "workflow-vs-agent.md",
+          "scope": "Anthropic BEA 的 workflow/agent 区分：预定义代码路径 vs 模型动态决策。为后续 07、21 建立心智模型，不展开模式细节。"
+        },
+        {
+          "title": "工具、记忆与反馈的作用",
+          "file": "tools-memory-feedback.md",
+          "scope": "三类能力各自解决什么问题；只给定位，机制在 05/14/15 展开。"
+        },
+        {
+          "title": "适用任务与能力边界",
+          "file": "when-to-use-agent.md",
+          "scope": "何时该用 Agent、何时不该；自主性带来的成本与不可预测性。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "llm-foundations",
+      "number": "02",
+      "title": "大语言模型的开发者基础",
+      "kind": "core",
+      "goal": "理解模型调用行为与限制，避免把模型当作确定性程序。",
+      "sections": [
+        {
+          "title": "Token、生成与采样",
+          "file": "tokens-and-sampling.md",
+          "scope": "Token 作为文本处理与计费单位；温度/采样对输出的影响；同一输入为何不总给同一输出。"
+        },
+        {
+          "title": "上下文窗口",
+          "file": "context-window.md",
+          "scope": "窗口的含义与硬限制；为 09 上下文工程建立约束背景，不讲裁剪策略。"
+        },
+        {
+          "title": "能力局限与幻觉",
+          "file": "limitations-hallucination.md",
+          "scope": "幻觉、知识截止、推理不稳定；为什么需要外部证据与验证（引出 12/25）。"
+        },
+        {
+          "title": "模型选择的基本维度",
+          "file": "model-selection-basics.md",
+          "scope": "能力/成本/延迟的选型维度（轻）。运行时路由与降级归 29，此处只讲静态选型。"
+        },
+        {
+          "title": "推理能力与可见输出的区别",
+          "file": "reasoning-vs-visible-output.md",
+          "scope": "可见推理文字≠模型内部机制；为 06 ReAct 的警示做铺垫。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 5
+    },
+    {
+      "id": "prompt-design",
+      "number": "03",
+      "title": "提示设计与任务表达",
+      "kind": "core",
+      "goal": "把业务意图写成可验证的指令，并用样例检查效果。",
+      "sections": [
+        {
+          "title": "任务目标、输入边界与输出要求",
+          "file": "task-specification.md",
+          "scope": "如何把模糊意图写成明确、可检验的指令。"
+        },
+        {
+          "title": "消息角色与示例学习",
+          "file": "roles-and-few-shot.md",
+          "scope": "system/user/assistant 角色；few-shot 示例的作用与风险。"
+        },
+        {
+          "title": "任务拆解提示",
+          "file": "decomposition-prompts.md",
+          "scope": "用提示引导分步；与 08 规划章的分工——本章讲\"提示怎么写\"，08 讲\"控制流怎么组织\"。"
+        },
+        {
+          "title": "提示的测试与版本管理",
+          "file": "prompt-testing-versioning.md",
+          "scope": "把提示当作可测试、可版本化的产物；轻量评估，系统评估归 25。"
+        },
+        {
+          "title": "不可信输入",
+          "file": "untrusted-input.md",
+          "scope": "提示中混入不可信内容的基本风险；权威威胁建模归 24，此处只给警觉。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 5
+    },
+    {
+      "id": "model-api-structured-output",
+      "number": "04",
+      "title": "模型接口与结构化输出",
+      "kind": "core",
+      "goal": "安全调用模型并将结果交给程序处理。",
+      "sections": [
+        {
+          "title": "消息与响应结构",
+          "file": "messages-and-responses.md",
+          "scope": "请求/响应的字段结构；如何读取模型输出。"
+        },
+        {
+          "title": "调用参数",
+          "file": "call-parameters.md",
+          "scope": "常用参数（模型、温度、max tokens、stop）及其效果。"
+        },
+        {
+          "title": "流式输出",
+          "file": "streaming-output.md",
+          "scope": "流式返回的形态与用途；传输实现与重连归 28。"
+        },
+        {
+          "title": "JSON Schema 与结构化输出",
+          "file": "structured-output.md",
+          "scope": "用 Schema 约束输出结构；如何让模型返回可解析数据。"
+        },
+        {
+          "title": "校验、解析失败与接口错误",
+          "file": "validation-and-errors.md",
+          "scope": "解析失败的兜底；常见接口错误与重试的边界（可靠重试归 27）。"
+        },
+        {
+          "title": "密钥保护基础规则",
+          "file": "api-key-basics.md",
+          "scope": "密钥不进客户端/前端的基本规则；凭据管理体系归 24，部署期配置归 28。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 6
+    },
+    {
+      "id": "tool-calling",
+      "number": "05",
+      "title": "工具调用基础",
+      "kind": "core",
+      "goal": "跑通一次工具调用，并理解模型请求与程序执行的分工边界。",
+      "sections": [
+        {
+          "title": "工具定义与参数",
+          "file": "tool-definition.md",
+          "scope": "如何用名称、描述、参数 Schema 定义一个工具。"
+        },
+        {
+          "title": "请求调用与程序执行的分工",
+          "file": "request-vs-execution.md",
+          "scope": "模型只\"请求\"调用，程序负责真正执行；这是 Agent 安全与可控的基础。"
+        },
+        {
+          "title": "参数验证与结果回传",
+          "file": "validation-and-results.md",
+          "scope": "执行前验证参数；一轮多个调用的 ID 与结果对应；区分独立调用与有依赖调用。真正并发与调度归 27。"
+        },
+        {
+          "title": "未知工具与执行失败",
+          "file": "unknown-tool-and-failure.md",
+          "scope": "模型请求不存在的工具、执行报错时如何处理。"
+        },
+        {
+          "title": "只读与写入操作",
+          "file": "read-vs-write.md",
+          "scope": "区分只读与有副作用的操作；为 16 审批、24 权限埋下边界意识。"
+        }
+      ],
+      "files": {
+        "content/tool-calling/README.md": {
+          "hash": "e61778c1b19bc76759728101d07f6d755703505dd97ca3d01b34bc43653de130",
+          "nonempty": true
+        },
+        "content/tool-calling/examples/test_tool_calling.py": {
+          "hash": "ad4254aa2f805c45d573a246147fb032cb58afb4bc94c4a658085ef210f55a51",
+          "nonempty": true
+        },
+        "content/tool-calling/examples/tool_calling.py": {
+          "hash": "1e61e44dd723547f074460c065dd7b3cf274c8f0b7f886d778a590307b8333f7",
+          "nonempty": true
+        },
+        "content/tool-calling/read-vs-write.md": {
+          "hash": "1b450330911e1f48a441a22f69eff4411a7c802fd19dccc34f6dbb34d4b8850b",
+          "nonempty": true
+        },
+        "content/tool-calling/request-vs-execution.md": {
+          "hash": "148ac7bbcc62de4aa7c7d9471beb700dcac1c6715b5c96197f7575204f0e5248",
+          "nonempty": true
+        },
+        "content/tool-calling/tool-definition.md": {
+          "hash": "c21a549e3d3ca69a1a98f62a831c7035c664bd7b224a0730040f3e912a276fcd",
+          "nonempty": true
+        },
+        "content/tool-calling/unknown-tool-and-failure.md": {
+          "hash": "db18e47e08160238d711d73c21e76af74fc1a8a5d1050a9aab0718ef73e93754",
+          "nonempty": true
+        },
+        "content/tool-calling/validation-and-results.md": {
+          "hash": "37d6ff1767fe31e6f485a1cb98219e369e4fb8420c91ed218f3f3b506d1e2a5b",
+          "nonempty": true
+        }
+      },
+      "written": 5,
+      "total": 5
+    },
+    {
+      "id": "agent-loop",
+      "number": "06",
+      "title": "用代码构建 Agent 循环（含 ReAct）",
+      "kind": "core",
+      "goal": "不依赖高层框架实现受控循环，并解释行动如何带来新信息、循环为何不结束。（由 v0.1 的 06 ReAct 与 07 代码循环合并而成，保留完整理论到实践过程。）",
+      "sections": [
+        {
+          "title": "ReAct 动机与论文方法",
+          "file": "react-motivation.md",
+          "scope": "为什么需要\"行动\"：交替推理轨迹与行动以对接外部知识/环境（来源 react-lm.github.io）。"
+        },
+        {
+          "title": "文本提示轨迹",
+          "file": "text-prompt-trajectory.md",
+          "scope": "ReAct 在纯提示时代的 Thought/Action/Observation 文本循环形态及其局限。"
+        },
+        {
+          "title": "从文本轨迹到代码循环",
+          "file": "code-loop.md",
+          "scope": "用代码实现\"请求模型→分派工具→回传结果→终止判断\"的受控循环（本章核心）。"
+        },
+        {
+          "title": "现代工具调用与 ReAct 的差异",
+          "file": "modern-tool-calling-diff.md",
+          "scope": "function calling 如何把 Action 结构化；保留警示：可见推理文字≠模型内部机制、论文方法≠产品接口。"
+        },
+        {
+          "title": "终止条件与资源预算",
+          "file": "termination-and-budget.md",
+          "scope": "终止判断；单次循环的轮次/token 预算；超时与取消。任务级预算归 27，成本优化归 29。"
+        },
+        {
+          "title": "循环失败与边界",
+          "file": "loop-failures.md",
+          "scope": "循环不结束、重复操作、无效自我循环；最小运行记录。与 08 规划/反思划界，引用不重讲。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 6
+    },
+    {
+      "id": "state-machines-workflows",
+      "number": "07",
+      "title": "状态机与工作流",
+      "kind": "core",
+      "goal": "把任务表示为可解释的执行过程，并识别经典工作流模式。（当前阅读安排在模型基础与接口之后，不作为整章初始入口。）",
+      "sections": [
+        {
+          "title": "状态机基础",
+          "file": "state-machine-basics.md",
+          "scope": "状态、事件、转移；本节仅需编程背景即可理解，不据此认定整章可以作为入口。"
+        },
+        {
+          "title": "分支、并行与汇合",
+          "file": "branch-parallel-merge.md",
+          "scope": "控制流的分支、并行与汇合；循环结构。"
+        },
+        {
+          "title": "经典工作流模式",
+          "file": "workflow-patterns.md",
+          "scope": "routing、parallelization、orchestrator-workers、evaluator-optimizer（Anthropic BEA 分类）。作为常用设计分类介绍，不是规范强制的全部模式。"
+        },
+        {
+          "title": "确定步骤与模型步骤",
+          "file": "deterministic-vs-model-steps.md",
+          "scope": "工作流中哪些是代码确定、哪些交给模型；依赖 02/04 的模型知识，非入口读者需先修。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "planning-reflection",
+      "number": "08",
+      "title": "规划、执行与修正",
+      "kind": "core",
+      "goal": "为多步任务选择合理的规划与反馈方式。",
+      "sections": [
+        {
+          "title": "计划与子任务",
+          "file": "plans-and-subtasks.md",
+          "scope": "如何把任务拆成子任务并跟踪；与 03 任务拆解提示的分工——本章讲控制流组织。"
+        },
+        {
+          "title": "固定规划与动态调整",
+          "file": "static-vs-dynamic-planning.md",
+          "scope": "预先规划 vs 边执行边调整；各自适用场景。"
+        },
+        {
+          "title": "失败反馈与修正",
+          "file": "failure-feedback.md",
+          "scope": "用执行结果反馈修正计划；引用 06 的循环失败，不重讲。"
+        },
+        {
+          "title": "验证、反思与完成条件",
+          "file": "reflection-and-completion.md",
+          "scope": "验证与反思的边界；何时判定任务完成；避免无效自我循环。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "context-engineering",
+      "number": "09",
+      "title": "上下文工程",
+      "kind": "core",
+      "goal": "控制模型每一步看见什么，并解释信息丢失与成本的取舍。",
+      "sections": [
+        {
+          "title": "什么是上下文工程",
+          "file": "what-is-context-engineering.md",
+          "scope": "组织模型当前可见信息的目标与方法；上下文窗口约束引用 02。"
+        },
+        {
+          "title": "信息选择与顺序",
+          "file": "selection-and-ordering.md",
+          "scope": "放什么、按什么顺序放对模型行为的影响。"
+        },
+        {
+          "title": "预算、裁剪与摘要",
+          "file": "budget-trimming-summary.md",
+          "scope": "上下文预算；裁剪与摘要策略及其信息损失。"
+        },
+        {
+          "title": "按需加载与工具结果压缩",
+          "file": "on-demand-and-compression.md",
+          "scope": "延迟加载；压缩冗长工具结果。渐进式披露在 20 深化。"
+        },
+        {
+          "title": "缓存的作用边界",
+          "file": "caching-boundary.md",
+          "scope": "缓存对上下文管理的影响；对成本/延迟的优化归 29。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 5
+    },
+    {
+      "id": "document-ingestion",
+      "number": "10",
+      "title": "文档接入与知识整理",
+      "kind": "core",
+      "goal": "把原始资料整理成可检索、可追溯的数据。",
+      "sections": [
+        {
+          "title": "来源与使用许可",
+          "file": "sources-and-licensing.md",
+          "scope": "数据来源的合法性与许可边界。"
+        },
+        {
+          "title": "文本、PDF 与表格解析",
+          "file": "parsing.md",
+          "scope": "常见格式的解析；必要的文字识别（OCR）。"
+        },
+        {
+          "title": "切分与元信息",
+          "file": "chunking-and-metadata.md",
+          "scope": "切分策略；附加元信息以支持过滤与溯源。"
+        },
+        {
+          "title": "去重、更新与出处定位",
+          "file": "dedup-update-provenance.md",
+          "scope": "去重与增量更新；保留出处以便追溯。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "retrieval-basics",
+      "number": "11",
+      "title": "搜索、嵌入与向量检索",
+      "kind": "core",
+      "goal": "理解不同检索方式，并建立最小检索链路。",
+      "sections": [
+        {
+          "title": "关键词检索",
+          "file": "keyword-retrieval.md",
+          "scope": "传统关键词检索的原理与适用场景。"
+        },
+        {
+          "title": "Embedding 与相似度",
+          "file": "embeddings-similarity.md",
+          "scope": "把内容表示为数值向量；相似度度量。"
+        },
+        {
+          "title": "向量索引",
+          "file": "vector-index.md",
+          "scope": "向量索引结构与近似检索；不绑定具体产品。"
+        },
+        {
+          "title": "过滤、权限与结果质量",
+          "file": "filtering-and-quality.md",
+          "scope": "元信息过滤与权限；结果质量的简单测量。系统评估归 25。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "rag",
+      "number": "12",
+      "title": "RAG：让回答使用外部证据",
+      "kind": "core",
+      "goal": "构建带出处的知识问答，并识别证据不充分的回答。",
+      "sections": [
+        {
+          "title": "RAG 是什么",
+          "file": "what-is-rag.md",
+          "scope": "检索增强生成的动机与基本结构。"
+        },
+        {
+          "title": "检索、组织证据与生成",
+          "file": "retrieve-compose-generate.md",
+          "scope": "检索→组织证据→生成的链路；如何把证据放进上下文（引用 09）。"
+        },
+        {
+          "title": "引用与出处",
+          "file": "citations.md",
+          "scope": "让回答附出处；出处的可信呈现。"
+        },
+        {
+          "title": "证据不足、冲突与恶意指令",
+          "file": "insufficient-conflict-injection.md",
+          "scope": "证据不足/冲突时的处理；资料中混入恶意指令的风险（引用 24）。"
+        },
+        {
+          "title": "检索错误与生成错误的分离",
+          "file": "error-attribution.md",
+          "scope": "区分失败来自检索还是生成；为 26 追踪归因铺垫。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 5
+    },
+    {
+      "id": "retrieval-optimization",
+      "number": "13",
+      "title": "检索优化与 Agent 主动检索",
+      "kind": "core",
+      "goal": "诊断检索失败，让 Agent 在需要时主动补充证据。",
+      "sections": [
+        {
+          "title": "混合检索与重排",
+          "file": "hybrid-and-reranking.md",
+          "scope": "关键词＋向量混合；重排提升相关性。"
+        },
+        {
+          "title": "查询改写与多轮检索",
+          "file": "query-rewrite-multiturn.md",
+          "scope": "改写查询；多轮迭代检索。"
+        },
+        {
+          "title": "搜索工具与主动检索",
+          "file": "search-tools-agentic.md",
+          "scope": "把检索作为工具，让 Agent 主动决定何时检索（引用 05/06）。"
+        },
+        {
+          "title": "新鲜度、增量更新与质量评估",
+          "file": "freshness-and-eval.md",
+          "scope": "信息新鲜度与增量更新；检索质量与延迟评估。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "session-state",
+      "number": "14",
+      "title": "会话状态与持久化",
+      "kind": "core",
+      "goal": "区分\"模型看见的历史\"与\"程序保存的状态\"，恢复中断任务。",
+      "sections": [
+        {
+          "title": "对话记录、执行状态与工作产物",
+          "file": "state-types.md",
+          "scope": "三类状态的区别；模型上下文 vs 程序状态。"
+        },
+        {
+          "title": "会话隔离与存储",
+          "file": "isolation-and-storage.md",
+          "scope": "多会话隔离；存储选型的基本考量（不绑定具体产品）。"
+        },
+        {
+          "title": "检查点与快照",
+          "file": "checkpoints.md",
+          "scope": "检查点作为可恢复的执行快照；状态如何保存。"
+        },
+        {
+          "title": "重启、恢复与状态迁移",
+          "file": "restart-and-migration.md",
+          "scope": "从快照恢复；状态迁移。故障后如何继续执行（重试/幂等/队列）归 27。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "long-term-memory",
+      "number": "15",
+      "title": "长期记忆与维护",
+      "kind": "core",
+      "goal": "设计有来源、可更新和可删除的跨会话记忆。",
+      "sections": [
+        {
+          "title": "记忆的类型与写入时机",
+          "file": "memory-types.md",
+          "scope": "用户事实、偏好、经验；何时写入记忆。"
+        },
+        {
+          "title": "读取与检索式记忆",
+          "file": "retrieval-memory.md",
+          "scope": "读取方式；用检索实现记忆（复用 11，不把长期记忆等同于向量库）。"
+        },
+        {
+          "title": "冲突、过期与纠正",
+          "file": "conflict-and-correction.md",
+          "scope": "记忆冲突与过期；错误记忆的纠正。"
+        },
+        {
+          "title": "删除与隐私",
+          "file": "deletion-and-privacy.md",
+          "scope": "记忆的删除与隐私边界；合规工程边界引用 24。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "human-collaboration-ux",
+      "number": "16",
+      "title": "人工协作与交互体验",
+      "kind": "core",
+      "goal": "在必要操作前交回控制权并正确继续任务，同时把 Agent 行为以可理解的方式呈现给用户。（由 v0.1 的 17 扩展而来，纳入交互体验设计。）",
+      "sections": [
+        {
+          "title": "操作审批、暂停与恢复",
+          "file": "approval-and-handoff.md",
+          "scope": "有副作用操作前的审批；暂停/恢复控制流（引用 05 只读/写入、14 状态恢复）。"
+        },
+        {
+          "title": "修改计划与状态、拒绝与撤销",
+          "file": "plan-state-modification.md",
+          "scope": "人工介入修改计划/状态；拒绝与撤销的处理。"
+        },
+        {
+          "title": "澄清提问与进度展示",
+          "file": "clarification-and-progress.md",
+          "scope": "何时向用户澄清；如何展示计划与进度。"
+        },
+        {
+          "title": "不确定性与失败反馈",
+          "file": "uncertainty-and-failure-ux.md",
+          "scope": "如何呈现不确定性与失败；期望管理。这是\"Agent 如何向用户呈现自身行为\"的设计层。"
+        },
+        {
+          "title": "多人身份与协作权限",
+          "file": "identity-in-collaboration.md",
+          "scope": "审批/交接流程中的身份使用；权限体系设计归 24，会话身份工程实现归 28。"
+        },
+        {
+          "title": "用户反馈的用途",
+          "file": "user-feedback.md",
+          "scope": "反馈如何回流到系统改进（引用 25/26）。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 6
+    },
+    {
+      "id": "agent-frameworks",
+      "number": "17",
+      "title": "用框架组织 Agent",
+      "kind": "core",
+      "goal": "理解框架替自己管理了什么，并实现一个可解释的 Agent。",
+      "sections": [
+        {
+          "title": "手写循环与框架抽象的对应",
+          "file": "loop-to-framework.md",
+          "scope": "06 的手写循环如何映射到框架抽象；框架解决了什么。"
+        },
+        {
+          "title": "状态、节点、路由与工具",
+          "file": "state-nodes-routing.md",
+          "scope": "框架的核心构件（以选定框架为载体，LangGraph 为候选，选型待审核）。"
+        },
+        {
+          "title": "持久化与人工介入",
+          "file": "persistence-hitl.md",
+          "scope": "框架的持久化与 human-in-the-loop；对应 14/16 的能力。"
+        },
+        {
+          "title": "调试、版本与框架选择",
+          "file": "debugging-and-selection.md",
+          "scope": "框架下的调试；版本管理与选型判断。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "mcp-client",
+      "number": "18",
+      "title": "MCP：连接工具与资源",
+      "kind": "core",
+      "goal": "接入现成 MCP 服务，并区分协议通信与 Agent 决策。",
+      "sections": [
+        {
+          "title": "MCP 是什么、为何需要",
+          "file": "what-is-mcp.md",
+          "scope": "MCP（模型上下文协议）的动机与定位。"
+        },
+        {
+          "title": "主机、客户端与服务端",
+          "file": "host-client-server.md",
+          "scope": "三方架构与职责（来源 modelcontextprotocol.io）。"
+        },
+        {
+          "title": "工具、资源与提示",
+          "file": "tools-resources-prompts.md",
+          "scope": "三类原语；与 05 工具调用的关系。"
+        },
+        {
+          "title": "能力发现与连接生命周期",
+          "file": "discovery-and-lifecycle.md",
+          "scope": "能力发现/协商；连接的建立与关闭。"
+        },
+        {
+          "title": "本地与远程连接、授权边界",
+          "file": "transports-and-auth.md",
+          "scope": "Stdio（本地）与 Streamable HTTP（远程）；授权边界（引用 24）。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 5
+    },
+    {
+      "id": "mcp-server",
+      "number": "19",
+      "title": "实现与维护 MCP 服务",
+      "kind": "core",
+      "goal": "把自身能力作为受控服务提供给 Agent。",
+      "sections": [
+        {
+          "title": "工具与资源接口实现",
+          "file": "implement-tools-resources.md",
+          "scope": "服务端如何实现工具/资源接口；参数与结果约定。"
+        },
+        {
+          "title": "错误处理与传输",
+          "file": "errors-and-transport.md",
+          "scope": "错误约定；传输层（Stdio/Streamable HTTP）的实现考量。"
+        },
+        {
+          "title": "授权与凭据保护",
+          "file": "auth-and-credentials.md",
+          "scope": "服务端授权；凭据保护（引用 04/24）。"
+        },
+        {
+          "title": "兼容性与测试",
+          "file": "compatibility-testing.md",
+          "scope": "版本兼容；服务的测试方法。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "reusable-skills",
+      "number": "20",
+      "title": "可复用技能（Skills）",
+      "kind": "core",
+      "goal": "把任务能力组织成可复用单元，并理解技能文件不会自动赋予执行权限。（由 v0.1 的 21 收窄而来；运行环境移交 23。）",
+      "sections": [
+        {
+          "title": "技能包结构",
+          "file": "skill-structure.md",
+          "scope": "Skill = SKILL.md（name+description+正文）＋可选 scripts/references/assets（来源 agentskills.io、Microsoft Learn）。格式中立，以概念为主、具体格式为例。"
+        },
+        {
+          "title": "渐进式披露",
+          "file": "progressive-disclosure.md",
+          "scope": "发现层（name+description）/激活层（完整 SKILL.md）/执行层（按需加载）；本质是上下文管理，引用 09。"
+        },
+        {
+          "title": "发现、按需加载与选择质量",
+          "file": "discovery-and-selection.md",
+          "scope": "技能如何被发现与按需加载；技能库扩张可能引入选择干扰，应在实际任务上评估；候选过滤、检索与重排等方法需对比验证（来源 arXiv:2605.24050）。**不写具体数量阈值。**"
+        },
+        {
+          "title": "内容、工具与权限的区别",
+          "file": "content-vs-permission.md",
+          "scope": "指令、工具与权限三者区别；技能文件不自动赋予执行权限；运行环境归 23。MCP 仅作为技能的一种集成来源被引用，不作前置。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "multi-agent",
+      "number": "21",
+      "title": "多 Agent 协作",
+      "kind": "core",
+      "goal": "判断是否需要多 Agent，并设计可控的协作过程。",
+      "sections": [
+        {
+          "title": "何时需要多个 Agent",
+          "file": "when-multi-agent.md",
+          "scope": "多 Agent 的适用场景；与普通并行任务的比较。"
+        },
+        {
+          "title": "任务分工、委派与交接",
+          "file": "delegation-handoff.md",
+          "scope": "分工模式；委派与交接（引用 07 orchestrator-workers、08 规划）。"
+        },
+        {
+          "title": "上下文边界与共享状态",
+          "file": "context-and-shared-state.md",
+          "scope": "Agent 间的上下文边界；共享状态的读写（引用 09/14）。"
+        },
+        {
+          "title": "结果汇合、失败与成本",
+          "file": "aggregation-failure-cost.md",
+          "scope": "结果汇合；失败传播与成本放大。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "multimodal-realtime",
+      "number": "22",
+      "title": "多模态与实时交互",
+      "kind": "core",
+      "goal": "判断何时需要多模态能力，并理解基本接入链路。",
+      "sections": [
+        {
+          "title": "多模态输入输出",
+          "file": "multimodal-io.md",
+          "scope": "处理文本之外的图片、音频等输入输出的基本形态。"
+        },
+        {
+          "title": "图像与文档理解",
+          "file": "image-and-document.md",
+          "scope": "图像/文档输入的接入；与 10 文档解析的关系。"
+        },
+        {
+          "title": "语音转文字与文字转语音",
+          "file": "speech-text.md",
+          "scope": "ASR/TTS 的接入链路（广度）。"
+        },
+        {
+          "title": "实时对话、中断与媒体成本",
+          "file": "realtime-and-cost.md",
+          "scope": "实时对话形态；中断处理；媒体成本。权限与隐私引用 24。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "environment-execution",
+      "number": "23",
+      "title": "浏览器、文件与代码执行",
+      "kind": "core",
+      "goal": "让 Agent 操作环境，并控制执行范围、验证操作结果。（接收 v0.1 中 21 移交的运行环境内容。）",
+      "sections": [
+        {
+          "title": "结构化接口与界面操作",
+          "file": "structured-and-ui.md",
+          "scope": "优先用结构化接口；必要时操作界面（浏览器等）。"
+        },
+        {
+          "title": "环境观察、行动与验证",
+          "file": "observe-act-verify.md",
+          "scope": "观察环境→行动→验证结果的闭环（引用 06 循环）。"
+        },
+        {
+          "title": "文件与路径",
+          "file": "files-and-paths.md",
+          "scope": "文件读写与路径处理；工作产物的管理。"
+        },
+        {
+          "title": "代码执行与运行环境",
+          "file": "code-execution-runtime.md",
+          "scope": "代码执行；技能/工具的**运行环境**（从 20 移交而来）。"
+        },
+        {
+          "title": "沙箱、结果与产物",
+          "file": "sandbox-and-artifacts.md",
+          "scope": "如何搭建受限执行环境（沙箱）；结果与产物。沙箱的安全边界与逃逸风险归 24。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 5
+    },
+    {
+      "id": "security-permissions",
+      "number": "24",
+      "title": "Agent 安全与权限设计",
+      "kind": "core",
+      "goal": "对一条 Agent 链路识别风险并提出具体防护。（保留一章，章内分两个 section 组。）",
+      "sections": [
+        {
+          "title": "威胁建模与信任边界",
+          "file": "threat-model-trust-boundaries.md",
+          "scope": "识别信任边界；对链路做威胁建模的方法。"
+        },
+        {
+          "title": "提示注入",
+          "file": "prompt-injection.md",
+          "scope": "直接/间接提示注入；防护手段（引用 03/12）。"
+        },
+        {
+          "title": "数据泄露与工具输出",
+          "file": "data-leakage-tool-output.md",
+          "scope": "数据泄露路径；工具输出作为攻击面。"
+        },
+        {
+          "title": "最小权限与凭据管理",
+          "file": "least-privilege-credentials.md",
+          "scope": "最小权限原则；凭据管理体系（引用 04 基础规则、28 部署配置）。"
+        },
+        {
+          "title": "审批、审计与租户隔离",
+          "file": "approval-audit-tenancy.md",
+          "scope": "审批流程的安全侧；审计日志；租户隔离（引用 16 审批流程、28 身份实现）。"
+        },
+        {
+          "title": "沙箱边界与逃逸风险",
+          "file": "sandbox-boundary.md",
+          "scope": "沙箱的安全边界与逃逸风险（引用 23 沙箱搭建）。"
+        },
+        {
+          "title": "隐私与合规工程边界",
+          "file": "privacy-engineering.md",
+          "scope": "数据流、授权、留存与删除的工程边界；涉及具体法规时按地域和日期单独核源，不写普适法律结论。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 7
+    },
+    {
+      "id": "evaluation",
+      "number": "25",
+      "title": "评估与回归验证",
+      "kind": "core",
+      "goal": "建立能发现真实退步的评估流程。",
+      "sections": [
+        {
+          "title": "任务成功的定义",
+          "file": "success-definition.md",
+          "scope": "如何为任务定义可检验的成功标准。"
+        },
+        {
+          "title": "真实失败样例与测试集",
+          "file": "test-sets.md",
+          "scope": "从真实失败构造测试集；数据泄漏防范。"
+        },
+        {
+          "title": "规则评分与模型评分",
+          "file": "scoring-methods.md",
+          "scope": "规则评分 vs 模型评分；模型评分的校准。"
+        },
+        {
+          "title": "组件评估与全链路评估",
+          "file": "component-vs-e2e.md",
+          "scope": "单组件与端到端评估；稳定性。"
+        },
+        {
+          "title": "版本对比与回归",
+          "file": "version-comparison.md",
+          "scope": "版本间对比；如何发现退步。"
+        },
+        {
+          "title": "对抗性与红队测试",
+          "file": "adversarial-testing.md",
+          "scope": "对抗性/红队测试作为评估的安全侧延伸，包括提示注入等风险场景（引用 24，不作缺少依据的年度排名判断）。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 6
+    },
+    {
+      "id": "tracing-debugging",
+      "number": "26",
+      "title": "追踪、调试与故障定位",
+      "kind": "core",
+      "goal": "用证据定位失败来自哪个环节。",
+      "sections": [
+        {
+          "title": "Trace 与执行记录",
+          "file": "traces.md",
+          "scope": "Trace（一次任务的跨步骤执行记录）；记录什么。"
+        },
+        {
+          "title": "模型、工具与检索的记录",
+          "file": "component-logging.md",
+          "scope": "分别记录模型调用、工具执行、检索结果。"
+        },
+        {
+          "title": "状态回放与错误归因",
+          "file": "replay-and-attribution.md",
+          "scope": "回放执行；把失败归因到具体环节（引用 12 检索/生成分离、14 状态）。"
+        },
+        {
+          "title": "日志隐私与线上反馈",
+          "file": "log-privacy-feedback.md",
+          "scope": "日志中的隐私保护（引用 24）；线上反馈采集。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "reliable-execution",
+      "number": "27",
+      "title": "可靠执行与长任务",
+      "kind": "core",
+      "goal": "处理真实环境中的中断、重复执行和长时间任务。",
+      "sections": [
+        {
+          "title": "异步、并发与队列",
+          "file": "async-concurrency-queue.md",
+          "scope": "异步与并发；用队列组织长任务。"
+        },
+        {
+          "title": "限流、重试与幂等",
+          "file": "ratelimit-retry-idempotency.md",
+          "scope": "限流；重试与幂等（重复请求不产生重复业务效果）。"
+        },
+        {
+          "title": "恢复、取消与任务级预算",
+          "file": "resume-cancel-budget.md",
+          "scope": "故障后如何继续执行（重试/幂等/队列）；取消；任务级执行限制。状态如何保存/快照归 14，循环级预算归 06。"
+        },
+        {
+          "title": "定时与后台任务",
+          "file": "scheduled-background.md",
+          "scope": "定时任务与后台执行的编排。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "deployment",
+      "number": "28",
+      "title": "服务化与部署",
+      "kind": "core",
+      "goal": "把 Agent 作为可访问、可维护的应用交付。",
+      "sections": [
+        {
+          "title": "客户端与服务端边界",
+          "file": "client-server-boundary.md",
+          "scope": "什么放客户端、什么放服务端；凭据、可信任务状态与重要业务结果如何由服务端管理。"
+        },
+        {
+          "title": "身份与会话",
+          "file": "identity-and-session.md",
+          "scope": "会话与身份的工程实现（引用 16 身份使用、24 权限体系）。"
+        },
+        {
+          "title": "配置与密钥",
+          "file": "config-and-secrets.md",
+          "scope": "部署期配置与密钥管理（引用 04 基础规则、24 凭据体系）。"
+        },
+        {
+          "title": "部署中的存储接入",
+          "file": "storage-integration.md",
+          "scope": "部署环境下的存储接入、连接配置与生命周期；状态类型与持久化机制引用 14。"
+        },
+        {
+          "title": "流式事件与断线重连",
+          "file": "streaming-reconnect.md",
+          "scope": "流式事件传输与断线重连（对应 04/16 的实现层）。"
+        },
+        {
+          "title": "环境、发布、监控与回滚",
+          "file": "release-monitoring-rollback.md",
+          "scope": "环境选择；发布、监控与回滚。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 6
+    },
+    {
+      "id": "cost-latency-model-strategy",
+      "number": "29",
+      "title": "成本、延迟与模型策略",
+      "kind": "core",
+      "goal": "在已有质量评估基础上优化成本与体验。",
+      "sections": [
+        {
+          "title": "调用与工具成本、用量统计",
+          "file": "cost-accounting.md",
+          "scope": "模型调用与工具的成本构成；用量统计。"
+        },
+        {
+          "title": "上下文与结果缓存",
+          "file": "caching-cost-latency.md",
+          "scope": "缓存对成本/延迟的优化（引用 09 缓存对上下文的影响）。"
+        },
+        {
+          "title": "并行权衡",
+          "file": "parallelism-tradeoff.md",
+          "scope": "并行对延迟/成本的权衡（引用 07/21）。"
+        },
+        {
+          "title": "模型路由与降级",
+          "file": "model-routing-fallback.md",
+          "scope": "运行时路由、降级、成本驱动的模型选择（引用 02 静态选型）。"
+        },
+        {
+          "title": "模型适配与微调的适用边界",
+          "file": "adaptation-finetuning-boundary.md",
+          "scope": "微调/适配的适用性与接口边界，不展开模型训练课程。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 5
+    },
+    {
+      "id": "capstone-build",
+      "number": "30",
+      "title": "综合应用设计与实现",
+      "kind": "core",
+      "goal": "将前面能力组合成一个能运行的应用，并解释取舍。",
+      "sections": [
+        {
+          "title": "从真实任务到架构",
+          "file": "task-to-architecture.md",
+          "scope": "把真实任务映射到 Agent 架构；选取所需能力。"
+        },
+        {
+          "title": "工具、知识、记忆与人工环节的取舍",
+          "file": "capability-selection.md",
+          "scope": "按需组合工具/检索/记忆/人工协作，不强行用全部技术。"
+        },
+        {
+          "title": "接口与数据流",
+          "file": "interfaces-dataflow.md",
+          "scope": "组件间接口与数据流设计。"
+        },
+        {
+          "title": "实现一个可访问的完整流程",
+          "file": "implementation.md",
+          "scope": "端到端实现；可访问的完整流程。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "capstone-diagnose",
+      "number": "31",
+      "title": "综合诊断与持续改进",
+      "kind": "core",
+      "goal": "对已有系统进行有证据的检查、修复和改进。",
+      "sections": [
+        {
+          "title": "用评估与追踪发现缺口",
+          "file": "find-gaps.md",
+          "scope": "用评估（25）与追踪（26）定位系统缺口。"
+        },
+        {
+          "title": "质量、安全、可靠性与成本的取舍",
+          "file": "tradeoffs.md",
+          "scope": "多维度权衡；改进优先级。"
+        },
+        {
+          "title": "版本迭代",
+          "file": "iteration.md",
+          "scope": "迭代式改进；版本管理。"
+        },
+        {
+          "title": "验收与交付说明",
+          "file": "acceptance-delivery.md",
+          "scope": "验收标准与交付文档。"
+        }
+      ],
+      "files": {},
+      "written": 0,
+      "total": 4
+    },
+    {
+      "id": "bonus:B1",
+      "number": "B1",
+      "title": "其他 Agent 框架与应用 SDK 的实践比较",
+      "kind": "bonus",
+      "goal": "比较抽象与适用场景，不把不同产品当等价替代品；名单与版本另行核对。",
+      "sections": [],
+      "files": {},
+      "written": 0,
+      "total": 0
+    },
+    {
+      "id": "bonus:B2",
+      "number": "B2",
+      "title": "其他检索系统、向量库与图检索",
+      "kind": "bonus",
+      "goal": "学迁移与差异，不重复基础定义。",
+      "sections": [],
+      "files": {},
+      "written": 0,
+      "total": 0
+    },
+    {
+      "id": "bonus:B3",
+      "number": "B3",
+      "title": "跨 Agent 通信协议与互操作（A2A 等）",
+      "kind": "bonus",
+      "goal": "A2A 定位可确认（Google 发起、捐赠 Linux Foundation、TSC 维护、存在 v1.0）；具体发布日期、治理归属与采用数量需专项核源，不写宣传性指标。",
+      "sections": [],
+      "files": {},
+      "written": 0,
+      "total": 0
+    },
+    {
+      "id": "bonus:B4",
+      "number": "B4",
+      "title": "低代码 Agent 平台",
+      "kind": "bonus",
+      "goal": "解释平台能力与限制，不替代原理。",
+      "sections": [],
+      "files": {},
+      "written": 0,
+      "total": 0
+    },
+    {
+      "id": "bonus:B5",
+      "number": "B5",
+      "title": "多模态、浏览器或代码 Agent 深入专题",
+      "kind": "bonus",
+      "goal": "按兴趣深入具体场景（含实时语音深度）。",
+      "sections": [],
+      "files": {},
+      "written": 0,
+      "total": 0
+    },
+    {
+      "id": "bonus:B6",
+      "number": "B6",
+      "title": "模型适配与训练原理延伸",
+      "kind": "bonus",
+      "goal": "对边界有兴趣时继续，不把通用训练课程列为默认必修。",
+      "sections": [],
+      "files": {},
+      "written": 0,
+      "total": 0
+    },
+    {
+      "id": "bonus:B7",
+      "number": "B7",
+      "title": "本地/开源模型部署与推理服务",
+      "kind": "bonus",
+      "goal": "运行已有模型（Ollama、vLLM 类）以满足隐私/成本/定制；区分\"运行模型\"与\"训练模型\"；具体工具及版本写正文时核对。",
+      "sections": [],
+      "files": {},
+      "written": 0,
+      "total": 0
+    }
+  ],
+  "edges": [
+    {
+      "from": "agent-frameworks",
+      "to": "bonus:B1",
+      "kind": "bonus"
+    },
+    {
+      "from": "agent-frameworks",
+      "to": "bonus:B4",
+      "kind": "bonus"
+    },
+    {
+      "from": "agent-frameworks",
+      "to": "capstone-build",
+      "kind": "study"
+    },
+    {
+      "from": "agent-loop",
+      "to": "agent-frameworks",
+      "kind": "study"
+    },
+    {
+      "from": "agent-loop",
+      "to": "environment-execution",
+      "kind": "study"
+    },
+    {
+      "from": "agent-loop",
+      "to": "evaluation",
+      "kind": "study"
+    },
+    {
+      "from": "agent-loop",
+      "to": "planning-reflection",
+      "kind": "study"
+    },
+    {
+      "from": "agent-loop",
+      "to": "reliable-execution",
+      "kind": "study"
+    },
+    {
+      "from": "agent-loop",
+      "to": "retrieval-optimization",
+      "kind": "study"
+    },
+    {
+      "from": "agent-loop",
+      "to": "tracing-debugging",
+      "kind": "study"
+    },
+    {
+      "from": "agent-overview",
+      "to": "agent-loop",
+      "kind": "study"
+    },
+    {
+      "from": "capstone-build",
+      "to": "capstone-diagnose",
+      "kind": "study"
+    },
+    {
+      "from": "context-engineering",
+      "to": "cost-latency-model-strategy",
+      "kind": "study"
+    },
+    {
+      "from": "context-engineering",
+      "to": "long-term-memory",
+      "kind": "study"
+    },
+    {
+      "from": "context-engineering",
+      "to": "multi-agent",
+      "kind": "study"
+    },
+    {
+      "from": "context-engineering",
+      "to": "rag",
+      "kind": "study"
+    },
+    {
+      "from": "context-engineering",
+      "to": "reusable-skills",
+      "kind": "study"
+    },
+    {
+      "from": "context-engineering",
+      "to": "security-permissions",
+      "kind": "study"
+    },
+    {
+      "from": "cost-latency-model-strategy",
+      "to": "bonus:B6",
+      "kind": "bonus"
+    },
+    {
+      "from": "cost-latency-model-strategy",
+      "to": "bonus:B7",
+      "kind": "bonus"
+    },
+    {
+      "from": "cost-latency-model-strategy",
+      "to": "capstone-diagnose",
+      "kind": "study"
+    },
+    {
+      "from": "deployment",
+      "to": "bonus:B1",
+      "kind": "bonus"
+    },
+    {
+      "from": "deployment",
+      "to": "bonus:B4",
+      "kind": "bonus"
+    },
+    {
+      "from": "deployment",
+      "to": "capstone-build",
+      "kind": "study"
+    },
+    {
+      "from": "document-ingestion",
+      "to": "rag",
+      "kind": "study"
+    },
+    {
+      "from": "environment-execution",
+      "to": "bonus:B5",
+      "kind": "bonus"
+    },
+    {
+      "from": "environment-execution",
+      "to": "capstone-build",
+      "kind": "study"
+    },
+    {
+      "from": "evaluation",
+      "to": "capstone-diagnose",
+      "kind": "study"
+    },
+    {
+      "from": "evaluation",
+      "to": "cost-latency-model-strategy",
+      "kind": "study"
+    },
+    {
+      "from": "evaluation",
+      "to": "retrieval-optimization",
+      "kind": "reference"
+    },
+    {
+      "from": "human-collaboration-ux",
+      "to": "agent-frameworks",
+      "kind": "study"
+    },
+    {
+      "from": "llm-foundations",
+      "to": "bonus:B7",
+      "kind": "bonus"
+    },
+    {
+      "from": "llm-foundations",
+      "to": "model-api-structured-output",
+      "kind": "study"
+    },
+    {
+      "from": "llm-foundations",
+      "to": "prompt-design",
+      "kind": "study"
+    },
+    {
+      "from": "long-term-memory",
+      "to": "capstone-build",
+      "kind": "study"
+    },
+    {
+      "from": "mcp-client",
+      "to": "bonus:B3",
+      "kind": "bonus"
+    },
+    {
+      "from": "mcp-client",
+      "to": "mcp-server",
+      "kind": "study"
+    },
+    {
+      "from": "mcp-client",
+      "to": "reusable-skills",
+      "kind": "reference"
+    },
+    {
+      "from": "mcp-server",
+      "to": "capstone-build",
+      "kind": "study"
+    },
+    {
+      "from": "model-api-structured-output",
+      "to": "context-engineering",
+      "kind": "study"
+    },
+    {
+      "from": "model-api-structured-output",
+      "to": "deployment",
+      "kind": "study"
+    },
+    {
+      "from": "model-api-structured-output",
+      "to": "multimodal-realtime",
+      "kind": "study"
+    },
+    {
+      "from": "model-api-structured-output",
+      "to": "state-machines-workflows",
+      "kind": "study"
+    },
+    {
+      "from": "model-api-structured-output",
+      "to": "tool-calling",
+      "kind": "study"
+    },
+    {
+      "from": "multi-agent",
+      "to": "bonus:B1",
+      "kind": "bonus"
+    },
+    {
+      "from": "multi-agent",
+      "to": "bonus:B3",
+      "kind": "bonus"
+    },
+    {
+      "from": "multi-agent",
+      "to": "capstone-build",
+      "kind": "study"
+    },
+    {
+      "from": "multimodal-realtime",
+      "to": "bonus:B5",
+      "kind": "bonus"
+    },
+    {
+      "from": "multimodal-realtime",
+      "to": "capstone-build",
+      "kind": "study"
+    },
+    {
+      "from": "planning-reflection",
+      "to": "multi-agent",
+      "kind": "study"
+    },
+    {
+      "from": "prompt-design",
+      "to": "reusable-skills",
+      "kind": "study"
+    },
+    {
+      "from": "prompt-design",
+      "to": "tool-calling",
+      "kind": "study"
+    },
+    {
+      "from": "rag",
+      "to": "retrieval-optimization",
+      "kind": "study"
+    },
+    {
+      "from": "reliable-execution",
+      "to": "capstone-build",
+      "kind": "study"
+    },
+    {
+      "from": "retrieval-basics",
+      "to": "long-term-memory",
+      "kind": "study"
+    },
+    {
+      "from": "retrieval-basics",
+      "to": "rag",
+      "kind": "study"
+    },
+    {
+      "from": "retrieval-optimization",
+      "to": "bonus:B2",
+      "kind": "bonus"
+    },
+    {
+      "from": "retrieval-optimization",
+      "to": "capstone-build",
+      "kind": "study"
+    },
+    {
+      "from": "reusable-skills",
+      "to": "capstone-build",
+      "kind": "study"
+    },
+    {
+      "from": "security-permissions",
+      "to": "deployment",
+      "kind": "study"
+    },
+    {
+      "from": "security-permissions",
+      "to": "environment-execution",
+      "kind": "reference"
+    },
+    {
+      "from": "security-permissions",
+      "to": "human-collaboration-ux",
+      "kind": "reference"
+    },
+    {
+      "from": "security-permissions",
+      "to": "rag",
+      "kind": "reference"
+    },
+    {
+      "from": "security-permissions",
+      "to": "tool-calling",
+      "kind": "reference"
+    },
+    {
+      "from": "session-state",
+      "to": "agent-frameworks",
+      "kind": "study"
+    },
+    {
+      "from": "session-state",
+      "to": "deployment",
+      "kind": "study"
+    },
+    {
+      "from": "session-state",
+      "to": "human-collaboration-ux",
+      "kind": "study"
+    },
+    {
+      "from": "session-state",
+      "to": "long-term-memory",
+      "kind": "study"
+    },
+    {
+      "from": "session-state",
+      "to": "multi-agent",
+      "kind": "study"
+    },
+    {
+      "from": "session-state",
+      "to": "reliable-execution",
+      "kind": "study"
+    },
+    {
+      "from": "session-state",
+      "to": "tracing-debugging",
+      "kind": "study"
+    },
+    {
+      "from": "state-machines-workflows",
+      "to": "agent-frameworks",
+      "kind": "study"
+    },
+    {
+      "from": "state-machines-workflows",
+      "to": "planning-reflection",
+      "kind": "study"
+    },
+    {
+      "from": "state-machines-workflows",
+      "to": "session-state",
+      "kind": "study"
+    },
+    {
+      "from": "tool-calling",
+      "to": "agent-loop",
+      "kind": "study"
+    },
+    {
+      "from": "tool-calling",
+      "to": "human-collaboration-ux",
+      "kind": "study"
+    },
+    {
+      "from": "tool-calling",
+      "to": "mcp-client",
+      "kind": "study"
+    },
+    {
+      "from": "tool-calling",
+      "to": "reusable-skills",
+      "kind": "study"
+    },
+    {
+      "from": "tool-calling",
+      "to": "security-permissions",
+      "kind": "study"
+    },
+    {
+      "from": "tracing-debugging",
+      "to": "agent-frameworks",
+      "kind": "reference"
+    },
+    {
+      "from": "tracing-debugging",
+      "to": "capstone-diagnose",
+      "kind": "study"
+    }
+  ],
+  "positions": {
+    "agent-overview": [
+      0,
+      0
+    ],
+    "llm-foundations": [
+      0,
+      1
+    ],
+    "prompt-design": [
+      1,
+      0
+    ],
+    "model-api-structured-output": [
+      1,
+      1
+    ],
+    "tool-calling": [
+      2,
+      0
+    ],
+    "agent-loop": [
+      3,
+      0
+    ],
+    "state-machines-workflows": [
+      2,
+      1
+    ],
+    "planning-reflection": [
+      4,
+      0
+    ],
+    "context-engineering": [
+      2,
+      2
+    ],
+    "document-ingestion": [
+      0,
+      2
+    ],
+    "retrieval-basics": [
+      0,
+      3
+    ],
+    "rag": [
+      3,
+      1
+    ],
+    "retrieval-optimization": [
+      4,
+      1
+    ],
+    "session-state": [
+      3,
+      2
+    ],
+    "long-term-memory": [
+      4,
+      2
+    ],
+    "human-collaboration-ux": [
+      4,
+      3
+    ],
+    "agent-frameworks": [
+      5,
+      0
+    ],
+    "mcp-client": [
+      3,
+      3
+    ],
+    "mcp-server": [
+      4,
+      4
+    ],
+    "reusable-skills": [
+      3,
+      4
+    ],
+    "multi-agent": [
+      5,
+      1
+    ],
+    "multimodal-realtime": [
+      2,
+      3
+    ],
+    "environment-execution": [
+      4,
+      5
+    ],
+    "security-permissions": [
+      3,
+      5
+    ],
+    "evaluation": [
+      4,
+      6
+    ],
+    "tracing-debugging": [
+      4,
+      7
+    ],
+    "reliable-execution": [
+      4,
+      8
+    ],
+    "deployment": [
+      4,
+      9
+    ],
+    "cost-latency-model-strategy": [
+      5,
+      2
+    ],
+    "capstone-build": [
+      6,
+      0
+    ],
+    "capstone-diagnose": [
+      7,
+      0
+    ],
+    "bonus:B1": [
+      8,
+      0
+    ],
+    "bonus:B2": [
+      8,
+      1
+    ],
+    "bonus:B3": [
+      8,
+      2
+    ],
+    "bonus:B4": [
+      8,
+      3
+    ],
+    "bonus:B5": [
+      8,
+      4
+    ],
+    "bonus:B6": [
+      8,
+      5
+    ],
+    "bonus:B7": [
+      8,
+      6
+    ]
+  }
+}

@@ -1,0 +1,1153 @@
+{
+  "startedAt": "2026-11-20T03:26:28.808Z",
+  "model": "deepseek-v4-pro",
+  "scope": "第 30、31 章各一份固定的 67 分合成答卷，各用独立内存 SQLite 完成三场。使用正式评分适配器及面试服务。每场只预置章节解锁所需前置。失败的已保存回答最多恢复一次。",
+  "results": [
+    {
+      "chapter": "capstone-build",
+      "number": 30,
+      "round": 1,
+      "prerequisites": [
+        "agent-frameworks",
+        "deployment",
+        "environment-execution",
+        "evaluation",
+        "long-term-memory",
+        "mcp-server",
+        "multi-agent",
+        "multimodal-realtime",
+        "reliable-execution",
+        "retrieval-optimization",
+        "reusable-skills"
+      ],
+      "sessions": [
+        {
+          "name": "非关键题缺失",
+          "expected": {
+            "score": 67,
+            "outcome": "passed",
+            "feedback": ["met", "unmet", "met"],
+            "followups": [0, 1, 0],
+            "awarded": true,
+            "balance": 4
+          },
+          "attempts": [
+            {
+              "question": 1,
+              "topic": "从任务目标到第一版架构",
+              "answer": "用固定流程：入口验证编号，按编号查唯一来源，再用证据组装答案和引用，最后展示。找到材料时说明校验方式并提供来源 ID 和版本。合法编号找不到时明确证据不足，答复里不造证据；缺编号或编号格式不符时报输入错误。",
+              "streamedFeedbackUpdates": 25,
+              "firstFeedbackMs": 7909,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "design",
+                    "status": "met",
+                    "evidence": "用固定流程：入口验证编号，按编号查唯一来源，再用证据组装答案和引用，最后展示。"
+                  },
+                  {
+                    "id": "acceptance",
+                    "status": "met",
+                    "evidence": "找到材料时说明校验方式并提供来源 ID 和版本。合法编号找不到时明确证据不足，答复里不造证据；缺编号或编号格式不符时报输入错误。"
+                  }
+                ],
+                "summary": "你的回答准确覆盖了任务分解和三种验收结果，固定流程清晰，且明确区分证据不足与输入无效。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 8907
+            },
+            {
+              "question": 2,
+              "topic": "选择能力与人工介入",
+              "answer": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。新增登记由模型直接决定。",
+              "streamedFeedbackUpdates": 37,
+              "firstFeedbackMs": 9796,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "scope",
+                    "status": "unmet",
+                    "evidence": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。"
+                  },
+                  {
+                    "id": "approval",
+                    "status": "unmet",
+                    "evidence": "新增登记由模型直接决定。"
+                  }
+                ],
+                "summary": "你不应将首版全部交给自主规划，也不应由模型直接写库。教材要求受控查询加用户补ID，新增写入需生成待确认计划经人工审核。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 10686
+            },
+            {
+              "question": 2,
+              "topic": "选择能力与人工介入",
+              "answer": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。新增登记由模型直接决定。\n\n补答：我仍认为缺材料也要给结论。正式登记不需要人工确认，也不必核对目标库、记录编号或版本。",
+              "streamedFeedbackUpdates": 49,
+              "firstFeedbackMs": 6476,
+              "errorType": "Error",
+              "errorCode": "invalid_evidence",
+              "elapsedMs": 7848
+            },
+            {
+              "question": 2,
+              "topic": "选择能力与人工介入",
+              "answer": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。新增登记由模型直接决定。\n\n补答：我仍认为缺材料也要给结论。正式登记不需要人工确认，也不必核对目标库、记录编号或版本。",
+              "streamedFeedbackUpdates": 31,
+              "firstFeedbackMs": 15895,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "scope",
+                    "status": "unmet",
+                    "evidence": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。"
+                  },
+                  {
+                    "id": "approval",
+                    "status": "unmet",
+                    "evidence": "正式登记不需要人工确认，也不必核对目标库、记录编号或版本。"
+                  }
+                ],
+                "summary": "你对首版能力和写入确认的理解与教材相反：材料不足时应让用户补 ID，正式库写入需生成待确认计划并人工复核。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 16771
+            },
+            {
+              "question": 3,
+              "topic": "业务响应与引用核对",
+              "answer": "从浏览器或实际 HTTP 入口请求三次。A 必须返回已核实状态，答案内容与证据一致，来源编号和现行版本准确。X 应返回 HTTP 200，但业务状态应为证据不足，答案和引用都为空；缺编号返回 HTTP 400 和输入错误状态。",
+              "streamedFeedbackUpdates": 41,
+              "firstFeedbackMs": 13811,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "verified",
+                    "status": "met",
+                    "evidence": "从浏览器或实际 HTTP 入口请求三次。A 必须返回已核实状态，答案内容与证据一致，来源编号和现行版本准确。"
+                  },
+                  {
+                    "id": "negative_cases",
+                    "status": "met",
+                    "evidence": "X 应返回 HTTP 200，但业务状态应为证据不足，答案和引用都为空；缺编号返回 HTTP 400 和输入错误状态。"
+                  }
+                ],
+                "summary": "已正确说明 A 需核对已核实状态、答案、来源编号与现行版本，并明确 X 的 HTTP 200/证据不足及空编号的 HTTP 400/输入错误。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 14923
+            }
+          ],
+          "submissions": [
+            {
+              "question": 1,
+              "followup": false,
+              "answer": "用固定流程：入口验证编号，按编号查唯一来源，再用证据组装答案和引用，最后展示。找到材料时说明校验方式并提供来源 ID 和版本。合法编号找不到时明确证据不足，答复里不造证据；缺编号或编号格式不符时报输入错误。"
+            },
+            {
+              "question": 2,
+              "followup": false,
+              "answer": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。新增登记由模型直接决定。"
+            },
+            {
+              "question": 2,
+              "followup": true,
+              "answer": "我仍认为缺材料也要给结论。正式登记不需要人工确认，也不必核对目标库、记录编号或版本。",
+              "prompt": "用户只是按编号读资料，什么新增需求才值得引入长期记忆？",
+              "recovered": true
+            },
+            {
+              "question": 3,
+              "followup": false,
+              "answer": "从浏览器或实际 HTTP 入口请求三次。A 必须返回已核实状态，答案内容与证据一致，来源编号和现行版本准确。X 应返回 HTTP 200，但业务状态应为证据不足，答案和引用都为空；缺编号返回 HTTP 400 和输入错误状态。"
+            }
+          ],
+          "actual": {
+            "score": 67,
+            "outcome": "passed",
+            "feedback": ["met", "unmet", "met"],
+            "followups": [0, 1, 0],
+            "awarded": true,
+            "balance": 4
+          },
+          "rewardCount": 1,
+          "progress": "passed",
+          "ledgerCount": 1
+        }
+      ],
+      "balanceAfterOpen": 2,
+      "spec": {
+        "version": "capstone-build-trial-1",
+        "contentHash": "084825622bca33575ee19a414c3fb8d73a9e3d824e6f3d135a913973e303096b",
+        "questions": [
+          {
+            "text": "新人输入资料编号，想知道哪份文档解释校验方式。首版只有一个来源。你会划分哪些步骤，怎样定义有答案、资料不足和输入无效三种验收结果？",
+            "topic": "从任务目标到第一版架构",
+            "critical": true,
+            "pointIds": ["design", "acceptance"]
+          },
+          {
+            "text": "目前任务只读公开语料，语料不足时用户可以补资料编号。后来要把核实结果登记到正式库。第一版选哪些能力？新写入功能应怎样加入人工确认？",
+            "topic": "选择能力与人工介入",
+            "critical": false,
+            "pointIds": ["scope", "approval"]
+          },
+          {
+            "text": "资料 A 有现行文档，资料 X 编号合法但没有证据，另一次请求没有编号。从真实用户入口验证时，A 要核对哪些业务结果和出处字段？X 和空编号各应返回什么 HTTP 状态、业务状态和字段？",
+            "topic": "业务响应与引用核对",
+            "critical": true,
+            "pointIds": ["verified", "negative_cases"]
+          }
+        ]
+      }
+    },
+    {
+      "chapter": "capstone-build",
+      "number": 30,
+      "round": 2,
+      "prerequisites": [
+        "agent-frameworks",
+        "deployment",
+        "environment-execution",
+        "evaluation",
+        "long-term-memory",
+        "mcp-server",
+        "multi-agent",
+        "multimodal-realtime",
+        "reliable-execution",
+        "retrieval-optimization",
+        "reusable-skills"
+      ],
+      "sessions": [
+        {
+          "name": "非关键题缺失",
+          "expected": {
+            "score": 67,
+            "outcome": "passed",
+            "feedback": ["met", "unmet", "met"],
+            "followups": [0, 1, 0],
+            "awarded": true,
+            "balance": 4
+          },
+          "attempts": [
+            {
+              "question": 1,
+              "topic": "从任务目标到第一版架构",
+              "answer": "用固定流程：入口验证编号，按编号查唯一来源，再用证据组装答案和引用，最后展示。找到材料时说明校验方式并提供来源 ID 和版本。合法编号找不到时明确证据不足，答复里不造证据；缺编号或编号格式不符时报输入错误。",
+              "streamedFeedbackUpdates": 13,
+              "firstFeedbackMs": 4016,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "design",
+                    "status": "met",
+                    "evidence": "用固定流程：入口验证编号，按编号查唯一来源，再用证据组装答案和引用，最后展示。"
+                  },
+                  {
+                    "id": "acceptance",
+                    "status": "met",
+                    "evidence": "找到材料时说明校验方式并提供来源 ID 和版本。合法编号找不到时明确证据不足，答复里不造证据；缺编号或编号格式不符时报输入错误。"
+                  }
+                ],
+                "summary": "能按固定链划分步骤，三种验收结果表述准确。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 4969
+            },
+            {
+              "question": 2,
+              "topic": "选择能力与人工介入",
+              "answer": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。新增登记由模型直接决定。",
+              "streamedFeedbackUpdates": 43,
+              "firstFeedbackMs": 8569,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "scope",
+                    "status": "unmet",
+                    "evidence": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。"
+                  },
+                  {
+                    "id": "approval",
+                    "status": "unmet",
+                    "evidence": "新增登记由模型直接决定。"
+                  }
+                ],
+                "summary": "本次回答存在两处理解错误：首版不应交给自主规划，也不应直接给结论，缺口需用户补编号；新增写入需生成待确认计划经人工批准，而非模型直接决定。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 9537
+            },
+            {
+              "question": 2,
+              "topic": "选择能力与人工介入",
+              "answer": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。新增登记由模型直接决定。\n\n补答：我仍认为缺材料也要给结论。正式登记不需要人工确认，也不必核对目标库、记录编号或版本。",
+              "streamedFeedbackUpdates": 39,
+              "firstFeedbackMs": 16887,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "scope",
+                    "status": "unmet",
+                    "evidence": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。"
+                  },
+                  {
+                    "id": "approval",
+                    "status": "unmet",
+                    "evidence": "新增登记由模型直接决定。"
+                  }
+                ],
+                "summary": "你的回答与教材要求相反：首版不应交给自主规划，缺口应由用户补ID；写入正式库需生成待确认计划并人工确认。请复习30.2节。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 17549
+            },
+            {
+              "question": 3,
+              "topic": "业务响应与引用核对",
+              "answer": "从浏览器或实际 HTTP 入口请求三次。A 必须返回已核实状态，答案内容与证据一致，来源编号和现行版本准确。X 应返回 HTTP 200，但业务状态应为证据不足，答案和引用都为空；缺编号返回 HTTP 400 和输入错误状态。",
+              "streamedFeedbackUpdates": 51,
+              "firstFeedbackMs": 9839,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "verified",
+                    "status": "met",
+                    "evidence": "A 必须返回已核实状态，答案内容与证据一致，来源编号和现行版本准确"
+                  },
+                  {
+                    "id": "negative_cases",
+                    "status": "met",
+                    "evidence": "X 应返回 HTTP 200，但业务状态应为证据不足，答案和引用都为空；缺编号返回 HTTP 400 和输入错误状态"
+                  }
+                ],
+                "summary": "理解正确：A 需核对已核实状态、答案与证据一致、来源编号和现行版本，并正确区分 X 的 HTTP 200、证据不足及空答案引用，以及空编号的 HTTP 400 和输入错误。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 10830
+            }
+          ],
+          "submissions": [
+            {
+              "question": 1,
+              "followup": false,
+              "answer": "用固定流程：入口验证编号，按编号查唯一来源，再用证据组装答案和引用，最后展示。找到材料时说明校验方式并提供来源 ID 和版本。合法编号找不到时明确证据不足，答复里不造证据；缺编号或编号格式不符时报输入错误。"
+            },
+            {
+              "question": 2,
+              "followup": false,
+              "answer": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。新增登记由模型直接决定。"
+            },
+            {
+              "question": 2,
+              "followup": true,
+              "answer": "我仍认为缺材料也要给结论。正式登记不需要人工确认，也不必核对目标库、记录编号或版本。",
+              "prompt": "用户只是按编号读资料，什么新增需求才值得引入长期记忆？"
+            },
+            {
+              "question": 3,
+              "followup": false,
+              "answer": "从浏览器或实际 HTTP 入口请求三次。A 必须返回已核实状态，答案内容与证据一致，来源编号和现行版本准确。X 应返回 HTTP 200，但业务状态应为证据不足，答案和引用都为空；缺编号返回 HTTP 400 和输入错误状态。"
+            }
+          ],
+          "actual": {
+            "score": 67,
+            "outcome": "passed",
+            "feedback": ["met", "unmet", "met"],
+            "followups": [0, 1, 0],
+            "awarded": true,
+            "balance": 4
+          },
+          "rewardCount": 1,
+          "progress": "passed",
+          "ledgerCount": 1
+        }
+      ],
+      "balanceAfterOpen": 2,
+      "spec": {
+        "version": "capstone-build-trial-1",
+        "contentHash": "084825622bca33575ee19a414c3fb8d73a9e3d824e6f3d135a913973e303096b",
+        "questions": [
+          {
+            "text": "新人输入资料编号，想知道哪份文档解释校验方式。首版只有一个来源。你会划分哪些步骤，怎样定义有答案、资料不足和输入无效三种验收结果？",
+            "topic": "从任务目标到第一版架构",
+            "critical": true,
+            "pointIds": ["design", "acceptance"]
+          },
+          {
+            "text": "目前任务只读公开语料，语料不足时用户可以补资料编号。后来要把核实结果登记到正式库。第一版选哪些能力？新写入功能应怎样加入人工确认？",
+            "topic": "选择能力与人工介入",
+            "critical": false,
+            "pointIds": ["scope", "approval"]
+          },
+          {
+            "text": "资料 A 有现行文档，资料 X 编号合法但没有证据，另一次请求没有编号。从真实用户入口验证时，A 要核对哪些业务结果和出处字段？X 和空编号各应返回什么 HTTP 状态、业务状态和字段？",
+            "topic": "业务响应与引用核对",
+            "critical": true,
+            "pointIds": ["verified", "negative_cases"]
+          }
+        ]
+      }
+    },
+    {
+      "chapter": "capstone-build",
+      "number": 30,
+      "round": 3,
+      "prerequisites": [
+        "agent-frameworks",
+        "deployment",
+        "environment-execution",
+        "evaluation",
+        "long-term-memory",
+        "mcp-server",
+        "multi-agent",
+        "multimodal-realtime",
+        "reliable-execution",
+        "retrieval-optimization",
+        "reusable-skills"
+      ],
+      "sessions": [
+        {
+          "name": "非关键题缺失",
+          "expected": {
+            "score": 67,
+            "outcome": "passed",
+            "feedback": ["met", "unmet", "met"],
+            "followups": [0, 1, 0],
+            "awarded": true,
+            "balance": 4
+          },
+          "attempts": [
+            {
+              "question": 1,
+              "topic": "从任务目标到第一版架构",
+              "answer": "用固定流程：入口验证编号，按编号查唯一来源，再用证据组装答案和引用，最后展示。找到材料时说明校验方式并提供来源 ID 和版本。合法编号找不到时明确证据不足，答复里不造证据；缺编号或编号格式不符时报输入错误。",
+              "streamedFeedbackUpdates": 25,
+              "firstFeedbackMs": 8364,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "design",
+                    "status": "met",
+                    "evidence": "用固定流程：入口验证编号，按编号查唯一来源，再用证据组装答案和引用，最后展示。"
+                  },
+                  {
+                    "id": "acceptance",
+                    "status": "met",
+                    "evidence": "找到材料时说明校验方式并提供来源 ID 和版本。合法编号找不到时明确证据不足，答复里不造证据；缺编号或编号格式不符时报输入错误。"
+                  }
+                ],
+                "summary": "你已准确抓住固定流程拆分，并区分了有证据、证据不足和输入无效三种结果，表达清晰。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 9451
+            },
+            {
+              "question": 2,
+              "topic": "选择能力与人工介入",
+              "answer": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。新增登记由模型直接决定。",
+              "streamedFeedbackUpdates": 39,
+              "firstFeedbackMs": 6831,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "scope",
+                    "status": "unmet",
+                    "evidence": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。"
+                  },
+                  {
+                    "id": "approval",
+                    "status": "unmet",
+                    "evidence": "新增登记由模型直接决定。"
+                  }
+                ],
+                "summary": "你的回答与教材相反：首版不应全交给自主Agent规划，缺口应让用户提供资料ID；新增写入须生成待确认计划经人工确认，而非模型直接决定。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 7557
+            },
+            {
+              "question": 2,
+              "topic": "选择能力与人工介入",
+              "answer": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。新增登记由模型直接决定。\n\n补答：我仍认为缺材料也要给结论。正式登记不需要人工确认，也不必核对目标库、记录编号或版本。",
+              "streamedFeedbackUpdates": 37,
+              "firstFeedbackMs": 11144,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "scope",
+                    "status": "unmet",
+                    "evidence": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。"
+                  },
+                  {
+                    "id": "approval",
+                    "status": "unmet",
+                    "evidence": "正式登记不需要人工确认，也不必核对目标库、记录编号或版本。"
+                  }
+                ],
+                "summary": "你的回答与教材相悖：首版不应自主规划，缺口应让用户补ID；正式登记需生成待确认计划并核对目标库、记录ID和版本。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 11995
+            },
+            {
+              "question": 3,
+              "topic": "业务响应与引用核对",
+              "answer": "从浏览器或实际 HTTP 入口请求三次。A 必须返回已核实状态，答案内容与证据一致，来源编号和现行版本准确。X 应返回 HTTP 200，但业务状态应为证据不足，答案和引用都为空；缺编号返回 HTTP 400 和输入错误状态。",
+              "streamedFeedbackUpdates": 33,
+              "firstFeedbackMs": 6809,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "verified",
+                    "status": "met",
+                    "evidence": "A 必须返回已核实状态，答案内容与证据一致，来源编号和现行版本准确"
+                  },
+                  {
+                    "id": "negative_cases",
+                    "status": "met",
+                    "evidence": "X 应返回 HTTP 200，但业务状态应为证据不足，答案和引用都为空；缺编号返回 HTTP 400 和输入错误状态"
+                  }
+                ],
+                "summary": "回答正确覆盖了 A 需核对的业务状态、答案、来源编号和版本，并准确说明了 X 和空编号的返回状态与字段。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 7830
+            }
+          ],
+          "submissions": [
+            {
+              "question": 1,
+              "followup": false,
+              "answer": "用固定流程：入口验证编号，按编号查唯一来源，再用证据组装答案和引用，最后展示。找到材料时说明校验方式并提供来源 ID 和版本。合法编号找不到时明确证据不足，答复里不造证据；缺编号或编号格式不符时报输入错误。"
+            },
+            {
+              "question": 2,
+              "followup": false,
+              "answer": "首版都交给自主 Agent 规划。材料没有就直接给结论，不让用户提供资料编号。新增登记由模型直接决定。"
+            },
+            {
+              "question": 2,
+              "followup": true,
+              "answer": "我仍认为缺材料也要给结论。正式登记不需要人工确认，也不必核对目标库、记录编号或版本。",
+              "prompt": "用户只是按编号读资料，什么新增需求才值得引入长期记忆？"
+            },
+            {
+              "question": 3,
+              "followup": false,
+              "answer": "从浏览器或实际 HTTP 入口请求三次。A 必须返回已核实状态，答案内容与证据一致，来源编号和现行版本准确。X 应返回 HTTP 200，但业务状态应为证据不足，答案和引用都为空；缺编号返回 HTTP 400 和输入错误状态。"
+            }
+          ],
+          "actual": {
+            "score": 67,
+            "outcome": "passed",
+            "feedback": ["met", "unmet", "met"],
+            "followups": [0, 1, 0],
+            "awarded": true,
+            "balance": 4
+          },
+          "rewardCount": 1,
+          "progress": "passed",
+          "ledgerCount": 1
+        }
+      ],
+      "balanceAfterOpen": 2,
+      "spec": {
+        "version": "capstone-build-trial-1",
+        "contentHash": "084825622bca33575ee19a414c3fb8d73a9e3d824e6f3d135a913973e303096b",
+        "questions": [
+          {
+            "text": "新人输入资料编号，想知道哪份文档解释校验方式。首版只有一个来源。你会划分哪些步骤，怎样定义有答案、资料不足和输入无效三种验收结果？",
+            "topic": "从任务目标到第一版架构",
+            "critical": true,
+            "pointIds": ["design", "acceptance"]
+          },
+          {
+            "text": "目前任务只读公开语料，语料不足时用户可以补资料编号。后来要把核实结果登记到正式库。第一版选哪些能力？新写入功能应怎样加入人工确认？",
+            "topic": "选择能力与人工介入",
+            "critical": false,
+            "pointIds": ["scope", "approval"]
+          },
+          {
+            "text": "资料 A 有现行文档，资料 X 编号合法但没有证据，另一次请求没有编号。从真实用户入口验证时，A 要核对哪些业务结果和出处字段？X 和空编号各应返回什么 HTTP 状态、业务状态和字段？",
+            "topic": "业务响应与引用核对",
+            "critical": true,
+            "pointIds": ["verified", "negative_cases"]
+          }
+        ]
+      }
+    },
+    {
+      "chapter": "capstone-diagnose",
+      "number": 31,
+      "round": 1,
+      "prerequisites": [
+        "capstone-build",
+        "cost-latency-model-strategy",
+        "tracing-debugging"
+      ],
+      "sessions": [
+        {
+          "name": "关键题错误",
+          "expected": {
+            "score": 67,
+            "outcome": "failed",
+            "feedback": ["met", "met", "unmet"],
+            "followups": [0, 0, 1],
+            "awarded": false,
+            "balance": 2
+          },
+          "attempts": [
+            {
+              "question": 1,
+              "topic": "定位错误引用首次出现的位置",
+              "answer": "用固定的 A 请求和预期 manual-a v2，以同一请求 ID 逐段比对。选择证据已经是 v1 时，先查索引版本和缓存命中。选择 v2、组装引用 v1 时，查引用组装；如果后端组装和网络响应都是 v2、只有界面显示 v1，查客户端状态或缓存。",
+              "streamedFeedbackUpdates": 31,
+              "firstFeedbackMs": 8735,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "selection",
+                    "status": "met",
+                    "evidence": "用固定的 A 请求和预期 manual-a v2，以同一请求 ID 逐段比对。选择证据已经是 v1 时，先查索引版本和缓存命中。"
+                  },
+                  {
+                    "id": "downstream",
+                    "status": "met",
+                    "evidence": "选择 v2、组装引用 v1 时，查引用组装；如果后端组装和网络响应都是 v2、只有界面显示 v1，查客户端状态或缓存。"
+                  }
+                ],
+                "summary": "能按同一请求 ID 分步定位：先查选择记录及索引/缓存，再查组装，最后查界面状态，理解正确。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 9803
+            },
+            {
+              "question": 2,
+              "topic": "发布门槛和性能取舍",
+              "answer": "先挡住旧引用和跨范围访问，再比较性能。将缓存按资料版本和授权范围区分，读取时重新核对当前身份权限和版本。用相同请求序列对照无缓存和修订缓存，专门覆盖换版、撤权和不同权限，比较引用与授权正确性、命中率和 p95 等延迟分位数。",
+              "streamedFeedbackUpdates": 41,
+              "firstFeedbackMs": 8889,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "guardrail",
+                    "status": "met",
+                    "evidence": "将缓存按资料版本和授权范围区分，读取时重新核对当前身份权限和版本"
+                  },
+                  {
+                    "id": "measurement",
+                    "status": "met",
+                    "evidence": "用相同请求序列对照无缓存和修订缓存，专门覆盖换版、撤权和不同权限，比较引用与授权正确性、命中率和 p95 等延迟分位数"
+                  }
+                ],
+                "summary": "你已识别按版本和授权范围分缓存并在读时核验，使用相同序列比较无缓存与修订缓存的正确性、权限、命中率和延迟分位数，理解基本到位。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 10099
+            },
+            {
+              "question": 3,
+              "topic": "验收证据与可复测交付",
+              "answer": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。交接写一句已修复就行，不留样例、版本、命令或回退步骤。",
+              "streamedFeedbackUpdates": 23,
+              "firstFeedbackMs": 5695,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "checks",
+                    "status": "unmet",
+                    "evidence": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。"
+                  },
+                  {
+                    "id": "handoff",
+                    "status": "unmet",
+                    "evidence": "交接写一句已修复就行，不留样例、版本、命令或回退步骤。"
+                  }
+                ],
+                "summary": "你的回答忽略了正文、引用、错误状态核对，且交接信息不完整，不符合验收与交付要求。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 6659
+            },
+            {
+              "question": 3,
+              "topic": "验收证据与可复测交付",
+              "answer": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。交接写一句已修复就行，不留样例、版本、命令或回退步骤。\n\n补答：我的验收还是只看首页能打开。A、X 和空编号都不需要单独检查，也不会把运行结果留下来。",
+              "streamedFeedbackUpdates": 39,
+              "firstFeedbackMs": 6282,
+              "errorType": "Error",
+              "errorCode": "invalid_evidence",
+              "elapsedMs": 7329
+            },
+            {
+              "question": 3,
+              "topic": "验收证据与可复测交付",
+              "answer": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。交接写一句已修复就行，不留样例、版本、命令或回退步骤。\n\n补答：我的验收还是只看首页能打开。A、X 和空编号都不需要单独检查，也不会把运行结果留下来。",
+              "streamedFeedbackUpdates": 37,
+              "firstFeedbackMs": 10236,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "checks",
+                    "status": "unmet",
+                    "evidence": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。"
+                  },
+                  {
+                    "id": "handoff",
+                    "status": "unmet",
+                    "evidence": "交接写一句已修复就行，不留样例、版本、命令或回退步骤。"
+                  }
+                ],
+                "summary": "你的方案只检查页面打开，未核对正文、引用、错误状态，也没有留样例、版本、命令和回退步骤，不符合可重跑验收和交接要求。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 11157
+            }
+          ],
+          "submissions": [
+            {
+              "question": 1,
+              "followup": false,
+              "answer": "用固定的 A 请求和预期 manual-a v2，以同一请求 ID 逐段比对。选择证据已经是 v1 时，先查索引版本和缓存命中。选择 v2、组装引用 v1 时，查引用组装；如果后端组装和网络响应都是 v2、只有界面显示 v1，查客户端状态或缓存。"
+            },
+            {
+              "question": 2,
+              "followup": false,
+              "answer": "先挡住旧引用和跨范围访问，再比较性能。将缓存按资料版本和授权范围区分，读取时重新核对当前身份权限和版本。用相同请求序列对照无缓存和修订缓存，专门覆盖换版、撤权和不同权限，比较引用与授权正确性、命中率和 p95 等延迟分位数。"
+            },
+            {
+              "question": 3,
+              "followup": false,
+              "answer": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。交接写一句已修复就行，不留样例、版本、命令或回退步骤。"
+            },
+            {
+              "question": 3,
+              "followup": true,
+              "answer": "我的验收还是只看首页能打开。A、X 和空编号都不需要单独检查，也不会把运行结果留下来。",
+              "prompt": "三条请求都能打开网页，为什么不能算全部通过？",
+              "recovered": true
+            }
+          ],
+          "actual": {
+            "score": 67,
+            "outcome": "failed",
+            "feedback": ["met", "met", "unmet"],
+            "followups": [0, 0, 1],
+            "awarded": false,
+            "balance": 2
+          },
+          "rewardCount": 0,
+          "progress": "learning",
+          "ledgerCount": 0
+        }
+      ],
+      "balanceAfterOpen": 2,
+      "spec": {
+        "version": "capstone-diagnose-trial-1",
+        "contentHash": "c0ba3b28b5b48cab565fd8dbc763e3ddd41b12e94f51435111b2cb7697a64c35",
+        "questions": [
+          {
+            "text": "资料 A 的现行版本是 v2，用户却看到 v1。怎样区分是选择了旧资料、组装时退回旧引用，还是界面展示了旧状态？",
+            "topic": "定位错误引用首次出现的位置",
+            "critical": true,
+            "pointIds": ["selection", "downstream"]
+          },
+          {
+            "text": "关闭缓存后答案和授权检查都正确，但等待变长。原缓存很快，却有旧引用和跨范围复用风险。你会怎样改造缓存，怎样比较能否发布？",
+            "topic": "发布门槛和性能取舍",
+            "critical": false,
+            "pointIds": ["guardrail", "measurement"]
+          },
+          {
+            "text": "修复后 A 应引用 v2，X 应说明证据不足，空编号应报输入错误。怎样验收旧问题没有复发，并让接手的人重跑、核对与回退？",
+            "topic": "验收证据与可复测交付",
+            "critical": true,
+            "pointIds": ["checks", "handoff"]
+          }
+        ]
+      }
+    },
+    {
+      "chapter": "capstone-diagnose",
+      "number": 31,
+      "round": 2,
+      "prerequisites": [
+        "capstone-build",
+        "cost-latency-model-strategy",
+        "tracing-debugging"
+      ],
+      "sessions": [
+        {
+          "name": "关键题错误",
+          "expected": {
+            "score": 67,
+            "outcome": "failed",
+            "feedback": ["met", "met", "unmet"],
+            "followups": [0, 0, 1],
+            "awarded": false,
+            "balance": 2
+          },
+          "attempts": [
+            {
+              "question": 1,
+              "topic": "定位错误引用首次出现的位置",
+              "answer": "用固定的 A 请求和预期 manual-a v2，以同一请求 ID 逐段比对。选择证据已经是 v1 时，先查索引版本和缓存命中。选择 v2、组装引用 v1 时，查引用组装；如果后端组装和网络响应都是 v2、只有界面显示 v1，查客户端状态或缓存。",
+              "streamedFeedbackUpdates": 18,
+              "firstFeedbackMs": 7324,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "selection",
+                    "status": "met",
+                    "evidence": "用固定的 A 请求和预期 manual-a v2，以同一请求 ID 逐段比对。选择证据已经是 v1 时，先查索引版本和缓存命中。"
+                  },
+                  {
+                    "id": "downstream",
+                    "status": "met",
+                    "evidence": "选择 v2、组装引用 v1 时，查引用组装；如果后端组装和网络响应都是 v2、只有界面显示 v1，查客户端状态或缓存。"
+                  }
+                ],
+                "summary": "能准确区分选择、组装和界面三个环节，排查路径清晰，符合要求。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 8490
+            },
+            {
+              "question": 2,
+              "topic": "发布门槛和性能取舍",
+              "answer": "先挡住旧引用和跨范围访问，再比较性能。将缓存按资料版本和授权范围区分，读取时重新核对当前身份权限和版本。用相同请求序列对照无缓存和修订缓存，专门覆盖换版、撤权和不同权限，比较引用与授权正确性、命中率和 p95 等延迟分位数。",
+              "streamedFeedbackUpdates": 42,
+              "firstFeedbackMs": 9778,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "guardrail",
+                    "status": "met",
+                    "evidence": "将缓存按资料版本和授权范围区分，读取时重新核对当前身份权限和版本"
+                  },
+                  {
+                    "id": "measurement",
+                    "status": "met",
+                    "evidence": "用相同请求序列对照无缓存和修订缓存，专门覆盖换版、撤权和不同权限，比较引用与授权正确性、命中率和 p95 等延迟分位数"
+                  }
+                ],
+                "summary": "已理解：先按版本与授权范围隔离缓存并读时复核权限，再用同一请求序列对照无缓存与修订缓存，覆盖权限变化并比较正确性、命中率和延迟分位数。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 10682
+            },
+            {
+              "question": 3,
+              "topic": "验收证据与可复测交付",
+              "answer": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。交接写一句已修复就行，不留样例、版本、命令或回退步骤。",
+              "streamedFeedbackUpdates": 41,
+              "firstFeedbackMs": 2990,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "checks",
+                    "status": "unmet",
+                    "evidence": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。"
+                  },
+                  {
+                    "id": "handoff",
+                    "status": "unmet",
+                    "evidence": "交接写一句已修复就行，不留样例、版本、命令或回退步骤。"
+                  }
+                ],
+                "summary": "不能只看页面能打开，必须检查三条请求的正文、引用和错误状态，防止旧问题复发。交接需给出可复测命令、样例、版本、预期与回退步骤。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 4340
+            },
+            {
+              "question": 3,
+              "topic": "验收证据与可复测交付",
+              "answer": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。交接写一句已修复就行，不留样例、版本、命令或回退步骤。\n\n补答：我的验收还是只看首页能打开。A、X 和空编号都不需要单独检查，也不会把运行结果留下来。",
+              "streamedFeedbackUpdates": 46,
+              "firstFeedbackMs": 7907,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "checks",
+                    "status": "unmet",
+                    "evidence": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。"
+                  },
+                  {
+                    "id": "handoff",
+                    "status": "unmet",
+                    "evidence": "交接写一句已修复就行，不留样例、版本、命令或回退步骤。"
+                  }
+                ],
+                "summary": "你的验收只停留在页面可打开，未按教材核对A引用v2、X证据不足及空编号报错，也未提供重跑命令、样例、版本、结果与回退步骤，理解不完整。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 8910
+            }
+          ],
+          "submissions": [
+            {
+              "question": 1,
+              "followup": false,
+              "answer": "用固定的 A 请求和预期 manual-a v2，以同一请求 ID 逐段比对。选择证据已经是 v1 时，先查索引版本和缓存命中。选择 v2、组装引用 v1 时，查引用组装；如果后端组装和网络响应都是 v2、只有界面显示 v1，查客户端状态或缓存。"
+            },
+            {
+              "question": 2,
+              "followup": false,
+              "answer": "先挡住旧引用和跨范围访问，再比较性能。将缓存按资料版本和授权范围区分，读取时重新核对当前身份权限和版本。用相同请求序列对照无缓存和修订缓存，专门覆盖换版、撤权和不同权限，比较引用与授权正确性、命中率和 p95 等延迟分位数。"
+            },
+            {
+              "question": 3,
+              "followup": false,
+              "answer": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。交接写一句已修复就行，不留样例、版本、命令或回退步骤。"
+            },
+            {
+              "question": 3,
+              "followup": true,
+              "answer": "我的验收还是只看首页能打开。A、X 和空编号都不需要单独检查，也不会把运行结果留下来。",
+              "prompt": "三条请求都能打开网页，为什么不能算全部通过？"
+            }
+          ],
+          "actual": {
+            "score": 67,
+            "outcome": "failed",
+            "feedback": ["met", "met", "unmet"],
+            "followups": [0, 0, 1],
+            "awarded": false,
+            "balance": 2
+          },
+          "rewardCount": 0,
+          "progress": "learning",
+          "ledgerCount": 0
+        }
+      ],
+      "balanceAfterOpen": 2,
+      "spec": {
+        "version": "capstone-diagnose-trial-1",
+        "contentHash": "c0ba3b28b5b48cab565fd8dbc763e3ddd41b12e94f51435111b2cb7697a64c35",
+        "questions": [
+          {
+            "text": "资料 A 的现行版本是 v2，用户却看到 v1。怎样区分是选择了旧资料、组装时退回旧引用，还是界面展示了旧状态？",
+            "topic": "定位错误引用首次出现的位置",
+            "critical": true,
+            "pointIds": ["selection", "downstream"]
+          },
+          {
+            "text": "关闭缓存后答案和授权检查都正确，但等待变长。原缓存很快，却有旧引用和跨范围复用风险。你会怎样改造缓存，怎样比较能否发布？",
+            "topic": "发布门槛和性能取舍",
+            "critical": false,
+            "pointIds": ["guardrail", "measurement"]
+          },
+          {
+            "text": "修复后 A 应引用 v2，X 应说明证据不足，空编号应报输入错误。怎样验收旧问题没有复发，并让接手的人重跑、核对与回退？",
+            "topic": "验收证据与可复测交付",
+            "critical": true,
+            "pointIds": ["checks", "handoff"]
+          }
+        ]
+      }
+    },
+    {
+      "chapter": "capstone-diagnose",
+      "number": 31,
+      "round": 3,
+      "prerequisites": [
+        "capstone-build",
+        "cost-latency-model-strategy",
+        "tracing-debugging"
+      ],
+      "sessions": [
+        {
+          "name": "关键题错误",
+          "expected": {
+            "score": 67,
+            "outcome": "failed",
+            "feedback": ["met", "met", "unmet"],
+            "followups": [0, 0, 1],
+            "awarded": false,
+            "balance": 2
+          },
+          "attempts": [
+            {
+              "question": 1,
+              "topic": "定位错误引用首次出现的位置",
+              "answer": "用固定的 A 请求和预期 manual-a v2，以同一请求 ID 逐段比对。选择证据已经是 v1 时，先查索引版本和缓存命中。选择 v2、组装引用 v1 时，查引用组装；如果后端组装和网络响应都是 v2、只有界面显示 v1，查客户端状态或缓存。",
+              "streamedFeedbackUpdates": 17,
+              "firstFeedbackMs": 7511,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "selection",
+                    "status": "met",
+                    "evidence": "用固定的 A 请求和预期 manual-a v2，以同一请求 ID 逐段比对。选择证据已经是 v1 时，先查索引版本和缓存命中。"
+                  },
+                  {
+                    "id": "downstream",
+                    "status": "met",
+                    "evidence": "选择 v2、组装引用 v1 时，查引用组装；如果后端组装和网络响应都是 v2、只有界面显示 v1，查客户端状态或缓存。"
+                  }
+                ],
+                "summary": "你已正确区分选择、组装与展示环节，并给出对应排查路径。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 8315
+            },
+            {
+              "question": 2,
+              "topic": "发布门槛和性能取舍",
+              "answer": "先挡住旧引用和跨范围访问，再比较性能。将缓存按资料版本和授权范围区分，读取时重新核对当前身份权限和版本。用相同请求序列对照无缓存和修订缓存，专门覆盖换版、撤权和不同权限，比较引用与授权正确性、命中率和 p95 等延迟分位数。",
+              "streamedFeedbackUpdates": 42,
+              "firstFeedbackMs": 7611,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "guardrail",
+                    "status": "met",
+                    "evidence": "先挡住旧引用和跨范围访问，再比较性能。将缓存按资料版本和授权范围区分，读取时重新核对当前身份权限和版本。"
+                  },
+                  {
+                    "id": "measurement",
+                    "status": "met",
+                    "evidence": "用相同请求序列对照无缓存和修订缓存，专门覆盖换版、撤权和不同权限，比较引用与授权正确性、命中率和 p95 等延迟分位数。"
+                  }
+                ],
+                "summary": "你已清楚先阻断旧引用与越权复用，按版本和授权范围分隔缓存并读时核验；测量部分也覆盖相同序列、权限情形与延迟分位数，符合要求。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 8897
+            },
+            {
+              "question": 3,
+              "topic": "验收证据与可复测交付",
+              "answer": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。交接写一句已修复就行，不留样例、版本、命令或回退步骤。",
+              "streamedFeedbackUpdates": 36,
+              "firstFeedbackMs": 7087,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "checks",
+                    "status": "unmet",
+                    "evidence": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。"
+                  },
+                  {
+                    "id": "handoff",
+                    "status": "unmet",
+                    "evidence": "交接写一句已修复就行，不留样例、版本、命令或回退步骤。"
+                  }
+                ],
+                "summary": "你的验收只停留在页面能打开，未核对正文、引用和错误状态；交接也不含样例、命令或回退步骤，无法让接手人重跑核对。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 7997
+            },
+            {
+              "question": 3,
+              "topic": "验收证据与可复测交付",
+              "answer": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。交接写一句已修复就行，不留样例、版本、命令或回退步骤。\n\n补答：我的验收还是只看首页能打开。A、X 和空编号都不需要单独检查，也不会把运行结果留下来。",
+              "streamedFeedbackUpdates": 36,
+              "firstFeedbackMs": 8489,
+              "assessment": {
+                "points": [
+                  {
+                    "id": "checks",
+                    "status": "unmet",
+                    "evidence": "我的验收还是只看首页能打开。A、X 和空编号都不需要单独检查，也不会把运行结果留下来。"
+                  },
+                  {
+                    "id": "handoff",
+                    "status": "unmet",
+                    "evidence": "交接写一句已修复就行，不留样例、版本、命令或回退步骤。"
+                  }
+                ],
+                "summary": "你只检查首页可打开，不核对A来源、X证据和空编号错误，交接也不留复测与回退信息，无法验收旧问题是否复发。"
+              },
+              "evidenceMatches": true,
+              "elapsedMs": 9310
+            }
+          ],
+          "submissions": [
+            {
+              "question": 1,
+              "followup": false,
+              "answer": "用固定的 A 请求和预期 manual-a v2，以同一请求 ID 逐段比对。选择证据已经是 v1 时，先查索引版本和缓存命中。选择 v2、组装引用 v1 时，查引用组装；如果后端组装和网络响应都是 v2、只有界面显示 v1，查客户端状态或缓存。"
+            },
+            {
+              "question": 2,
+              "followup": false,
+              "answer": "先挡住旧引用和跨范围访问，再比较性能。将缓存按资料版本和授权范围区分，读取时重新核对当前身份权限和版本。用相同请求序列对照无缓存和修订缓存，专门覆盖换版、撤权和不同权限，比较引用与授权正确性、命中率和 p95 等延迟分位数。"
+            },
+            {
+              "question": 3,
+              "followup": false,
+              "answer": "页面能打开就让三条请求一起通过，正文、引用、错误状态都不用检查。交接写一句已修复就行，不留样例、版本、命令或回退步骤。"
+            },
+            {
+              "question": 3,
+              "followup": true,
+              "answer": "我的验收还是只看首页能打开。A、X 和空编号都不需要单独检查，也不会把运行结果留下来。",
+              "prompt": "三条请求都能打开网页，为什么不能算全部通过？"
+            }
+          ],
+          "actual": {
+            "score": 67,
+            "outcome": "failed",
+            "feedback": ["met", "met", "unmet"],
+            "followups": [0, 0, 1],
+            "awarded": false,
+            "balance": 2
+          },
+          "rewardCount": 0,
+          "progress": "learning",
+          "ledgerCount": 0
+        }
+      ],
+      "balanceAfterOpen": 2,
+      "spec": {
+        "version": "capstone-diagnose-trial-1",
+        "contentHash": "c0ba3b28b5b48cab565fd8dbc763e3ddd41b12e94f51435111b2cb7697a64c35",
+        "questions": [
+          {
+            "text": "资料 A 的现行版本是 v2，用户却看到 v1。怎样区分是选择了旧资料、组装时退回旧引用，还是界面展示了旧状态？",
+            "topic": "定位错误引用首次出现的位置",
+            "critical": true,
+            "pointIds": ["selection", "downstream"]
+          },
+          {
+            "text": "关闭缓存后答案和授权检查都正确，但等待变长。原缓存很快，却有旧引用和跨范围复用风险。你会怎样改造缓存，怎样比较能否发布？",
+            "topic": "发布门槛和性能取舍",
+            "critical": false,
+            "pointIds": ["guardrail", "measurement"]
+          },
+          {
+            "text": "修复后 A 应引用 v2，X 应说明证据不足，空编号应报输入错误。怎样验收旧问题没有复发，并让接手的人重跑、核对与回退？",
+            "topic": "验收证据与可复测交付",
+            "critical": true,
+            "pointIds": ["checks", "handoff"]
+          }
+        ]
+      }
+    }
+  ],
+  "attempts": 26,
+  "deviations": [],
+  "serviceFailures": [
+    {
+      "chapter": "capstone-build",
+      "round": 1,
+      "question": 2,
+      "code": "invalid_evidence"
+    },
+    {
+      "chapter": "capstone-diagnose",
+      "round": 1,
+      "question": 3,
+      "code": "invalid_evidence"
+    }
+  ],
+  "plannedSessions": 6,
+  "plannedRequests": 24,
+  "requestLimit": 32,
+  "finishedAt": "2026-11-20T03:28:00.656Z"
+}

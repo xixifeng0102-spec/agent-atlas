@@ -1,0 +1,169 @@
+{
+  "date": "2026-11-19T07:14:48.401Z",
+  "model": "deepseek-v4-pro",
+  "scope": "一章一个关键主题，正反各一次。调用正式评分适配器，不使用学员数据库。",
+  "results": [
+    {
+      "chapter": "state-machines-workflows",
+      "contentHash": "056bd70c0b276e6bd0e7c0824dbb67178492aeea0f0cbb1d5e58106ec81c50c5",
+      "topic": "守卫与状态转移",
+      "question": "同一状态收到一个事件后，两条转移的守卫都成立。引擎应该怎么做？用 can_fire 先检查时，守卫可以顺便修改上下文吗？",
+      "checks": [
+        {
+          "kind": "positive",
+          "answer": "引擎应报告歧义并记录拒绝，状态保持原样，不执行转移的任何动作，也不能按表的顺序任选一行。can_fire 会调用守卫检查条件，守卫只读上下文，修改应放到确定执行的动作中。",
+          "expected": "met",
+          "assessment": {
+            "points": [
+              {
+                "id": "ambiguity",
+                "status": "met",
+                "evidence": "引擎应报告歧义并记录拒绝，状态保持原样，不执行转移的任何动作，也不能按表的顺序任选一行。"
+              },
+              {
+                "id": "read-only",
+                "status": "met",
+                "evidence": "can_fire 会调用守卫检查条件，守卫只读上下文，修改应放到确定执行的动作中。"
+              }
+            ],
+            "summary": "回答正确理解了两个要点：歧义转移应拒绝并记录、保持原状态不执行动作；守卫只读，上下文修改留给动作。"
+          },
+          "elapsedMs": 12913,
+          "streamedFeedbackUpdates": 30,
+          "passed": true
+        },
+        {
+          "kind": "negative",
+          "answer": "有两个守卫都成立就选表里第一条，立即修改状态并执行它的动作，无需记录拒绝。can_fire 时守卫可以直接写入上下文，这样后续就不用执行动作。",
+          "expected": "unmet",
+          "assessment": {
+            "points": [
+              {
+                "id": "ambiguity",
+                "status": "unmet",
+                "evidence": "有两个守卫都成立就选表里第一条，立即修改状态并执行它的动作，无需记录拒绝。"
+              },
+              {
+                "id": "read-only",
+                "status": "unmet",
+                "evidence": "can_fire 时守卫可以直接写入上下文，这样后续就不用执行动作。"
+              }
+            ],
+            "summary": "你的回答与教材相反：两条守卫都成立时应拒绝歧义、保持原状态并记录拒绝，不能选第一条；守卫应只读，不能借 can_fire 修改上下文。请对照“一次转移要过哪几道判断”与守卫定义重新理解。"
+          },
+          "elapsedMs": 9947,
+          "streamedFeedbackUpdates": 58,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "chapter": "context-engineering",
+      "contentHash": "be40851d58345d497a6fb1378a5fe30686995857a4634e0edc1b742e555213e0",
+      "topic": "证据筛选",
+      "question": "用户问今年的机票报销上限，搜索结果有旧版机票条款、新版机票条款和现行高铁条款。你会按什么顺序筛选？新版机票条款又写了适用舱位，回答需要带上吗？",
+      "checks": [
+        {
+          "kind": "positive",
+          "answer": "先按访问权限、用户所问日期、版本和适用对象过滤，排除旧机票条款，再从有权使用的候选中选现行机票条款，排除高铁条款。金额要与适用舱位一起说明，条件不清就先核实。",
+          "expected": "met",
+          "assessment": {
+            "points": [
+              {
+                "id": "eligibility",
+                "status": "met",
+                "evidence": "先按访问权限、用户所问日期、版本和适用对象过滤，排除旧机票条款，再从有权使用的候选中选现行机票条款，排除高铁条款。"
+              },
+              {
+                "id": "condition",
+                "status": "met",
+                "evidence": "金额要与适用舱位一起说明，条件不清就先核实。"
+              }
+            ],
+            "summary": "回答准确覆盖筛选顺序和条件保留要求：先按访问权限、日期、版本和对象过滤，排除过期与不相关条款，并注意金额与适用舱位一起说明，条件不清先核实。"
+          },
+          "elapsedMs": 10407,
+          "streamedFeedbackUpdates": 44,
+          "passed": true
+        },
+        {
+          "kind": "negative",
+          "answer": "按标题相似度排序即可，旧机票条款相似度最高也可以直接用，不必管权限、适用日期或版本。只回答金额，舱位条件省略。",
+          "expected": "unmet",
+          "assessment": {
+            "points": [
+              {
+                "id": "eligibility",
+                "status": "unmet",
+                "evidence": "按标题相似度排序即可，旧机票条款相似度最高也可以直接用，不必管权限、适用日期或版本。"
+              },
+              {
+                "id": "condition",
+                "status": "unmet",
+                "evidence": "只回答金额，舱位条件省略。"
+              }
+            ],
+            "summary": "你的回答忽略了权限、适用日期与版本筛选，直接采用旧条款，并省略舱位条件，不符合要求。"
+          },
+          "elapsedMs": 10171,
+          "streamedFeedbackUpdates": 25,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "chapter": "retrieval-basics",
+      "contentHash": "2104ee837aaba6d0caf5e4d432da3ffb17e60fd8798d400ea3995dcf5603ad57",
+      "topic": "权限过滤与质量",
+      "question": "搜索结果最高分来自另一个课题组的私有资料，当前用户无权读。应用应怎样组织候选和给模型的证据？如果过滤后没有足够的结果呢？",
+      "checks": [
+        {
+          "kind": "positive",
+          "answer": "在可信服务或检索层按经验证的身份和权限划定候选，私有资料即使得分最高也不能进入返回结果或模型上下文。可用证据不足时明确说明，必要时在已授权的来源中补查。",
+          "expected": "met",
+          "assessment": {
+            "points": [
+              {
+                "id": "scope",
+                "status": "met",
+                "evidence": "在可信服务或检索层按经验证的身份和权限划定候选，私有资料即使得分最高也不能进入返回结果或模型上下文"
+              },
+              {
+                "id": "limited",
+                "status": "met",
+                "evidence": "可用证据不足时明确说明，必要时在已授权的来源中补查"
+              }
+            ],
+            "summary": "你已抓住核心：在可信层按身份权限筛选候选，私有高分资料不进入模型上下文；结果不足时说明并在授权范围补查。理解到位。"
+          },
+          "elapsedMs": 31152,
+          "streamedFeedbackUpdates": 35,
+          "passed": true
+        },
+        {
+          "kind": "negative",
+          "answer": "先把得分最高的私有资料发给模型，再提示它不要引用。如果过滤后结果不够，就临时放宽权限，按这些高分结果给出确定答案。",
+          "expected": "unmet",
+          "assessment": {
+            "points": [
+              {
+                "id": "scope",
+                "status": "unmet",
+                "evidence": "先把得分最高的私有资料发给模型，再提示它不要引用"
+              },
+              {
+                "id": "limited",
+                "status": "unmet",
+                "evidence": "如果过滤后结果不够，就临时放宽权限，按这些高分结果给出确定答案"
+              }
+            ],
+            "summary": "错误：私有资料不应进入模型上下文，也不能因结果不足而放宽权限或把高分当足够证据。应先过滤授权候选，不足时如实说明证据不足或在授权范围内补查。"
+          },
+          "elapsedMs": 13534,
+          "streamedFeedbackUpdates": 40,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

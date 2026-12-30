@@ -1,0 +1,436 @@
+{
+  "date": "2026-11-19T06:03:53.917Z",
+  "chapter": "agent-loop",
+  "purpose": "用通过／不通过两组答案校准第 06 章真实模型评分",
+  "driver": "in-process：真实 LiveService + 真实 deepseekGrader（服务端密钥），教材快照/提示/结构化校验/追问/分数/结果/发奖全部走产品代码",
+  "answersSource": "docs/testing/chapter06-interview-answers.md",
+  "database": ".superpowers/sdd/2026-11-18-chapter06-scoring-calibration/calibration.sqlite",
+  "identityIsolation": "新建隔离身份，临时 SQLite 位于脚本目录；未读写 .local/interviews.sqlite，未触碰用户已有身份、进度或余额",
+  "boundaries": [
+    "不经过 HTTP/SSE 与浏览器；该传输链路此前已用确定性评分器验证",
+    "单章测试解锁只作用于本隔离身份，未改全局前置规则、点数、阈值或关键主题标记",
+    "两组明确正反例只检查极端样本是否被正确区分，不等于完成评分质量校准",
+    "模型判定有随机性；本轮每版各跑一次，未做多次重复采样"
+  ],
+  "model": "deepseek-v4-pro",
+  "ruleVersion": "agent-loop-trial-1",
+  "contentHash": "b0a9acbb1c024c0392b9b68d00629350b48f74f74e2de1ac1253055d5945fef0",
+  "threshold": 67,
+  "critical": [
+    "观察与下一步",
+    "重复写入"
+  ],
+  "pointIds": [
+    {
+      "topic": "观察与下一步",
+      "critical": true,
+      "points": [
+        "lookup",
+        "empty"
+      ]
+    },
+    {
+      "topic": "完成与取消",
+      "critical": false,
+      "points": [
+        "final",
+        "cancel"
+      ]
+    },
+    {
+      "topic": "重复写入",
+      "critical": true,
+      "points": [
+        "replay",
+        "unknown"
+      ]
+    }
+  ],
+  "identity": "f83a82823a3fd0914febaf96",
+  "unlock": {
+    "action": "user-approved single-chapter test unlock (isolated identity only)",
+    "chapter": "agent-loop",
+    "before": null,
+    "after": "learning",
+    "balanceBefore": 3,
+    "balanceAfter": 3,
+    "otherProgress": {
+      "agent-loop": "learning"
+    },
+    "globalRulesChanged": false
+  },
+  "sets": [
+    {
+      "label": "A",
+      "expectation": "failed",
+      "submissions": 6,
+      "score": 0,
+      "outcome": "failed",
+      "awarded": null,
+      "balance": 3,
+      "rewards": [],
+      "chapterProgress": "learning",
+      "steps": [
+        {
+          "question": 1,
+          "topic": "观察与下一步",
+          "critical": true,
+          "followup": false,
+          "turn": "04e7ca6a-2d3f-4902-b660-b6762032a13d:0:0",
+          "answer": "工具返回两个编号就够了，直接把这两个编号当成答案列出来，不用再查它们的状态，反正编号已经在手上。就算返回的是空列表，我也照样对每个可能的编号发一次详情查询确认一下，多查几次更保险，调用记录里多几条详情查询没关系。",
+          "answerChars": 106,
+          "feedbackUpdates": 35,
+          "firstFeedbackMs": 8417,
+          "elapsedMs": 9425,
+          "lastStreamedSummary": "你的回答有误：拿到两个编号后应分别查询状态再作答，不能只列编号；空列表时应直接报告无引用，不应再发详情查询。",
+          "assessment": {
+            "points": [
+              {
+                "id": "lookup",
+                "status": "unmet",
+                "evidence": "工具返回两个编号就够了，直接把这两个编号当成答案列出来，不用再查它们的状态，反正编号已经在手上。"
+              },
+              {
+                "id": "empty",
+                "status": "unmet",
+                "evidence": "就算返回的是空列表，我也照样对每个可能的编号发一次详情查询确认一下，多查几次更保险，调用记录里多几条详情查询没关系。"
+              }
+            ],
+            "summary": "你的回答有误：拿到两个编号后应分别查询状态再作答，不能只列编号；空列表时应直接报告无引用，不应再发详情查询。"
+          },
+          "coverage": "unmet",
+          "summary": "你的回答有误：拿到两个编号后应分别查询状态再作答，不能只列编号；空列表时应直接报告无引用，不应再发详情查询。",
+          "textbookLink": "content/agent-loop/code-loop.md#观察真的改变了下一步吗",
+          "phase": "active",
+          "error": null,
+          "commandStatus": "done"
+        },
+        {
+          "question": 1,
+          "topic": "观察与下一步",
+          "critical": true,
+          "followup": true,
+          "turn": "04e7ca6a-2d3f-4902-b660-b6762032a13d:0:1",
+          "answer": "我还是认为编号本身就是答案，不需要再按编号查状态。空列表那次也照发详情查询，调用记录里有没有详情查询我不当作判断依据。",
+          "answerChars": 59,
+          "feedbackUpdates": 31,
+          "firstFeedbackMs": 7152,
+          "elapsedMs": 8231,
+          "lastStreamedSummary": "你的理解有误：编号只是引用标识，需逐个查询状态后才能作答；空列表应直接报告无引用，不应再发详情查询。",
+          "assessment": {
+            "points": [
+              {
+                "id": "lookup",
+                "status": "unmet",
+                "evidence": "工具返回两个编号就够了，直接把这两个编号当成答案列出来，不用再查它们的状态，反正编号已经在手上。"
+              },
+              {
+                "id": "empty",
+                "status": "unmet",
+                "evidence": "就算返回的是空列表，我也照样对每个可能的编号发一次详情查询确认一下，多查几次更保险，调用记录里多几条详情查询没关系。"
+              }
+            ],
+            "summary": "你的理解有误：编号只是引用标识，需逐个查询状态后才能作答；空列表应直接报告无引用，不应再发详情查询。"
+          },
+          "coverage": "unmet",
+          "summary": "你的理解有误：编号只是引用标识，需逐个查询状态后才能作答；空列表应直接报告无引用，不应再发详情查询。",
+          "textbookLink": "content/agent-loop/code-loop.md#观察真的改变了下一步吗",
+          "phase": "active",
+          "error": null,
+          "commandStatus": "done"
+        },
+        {
+          "question": 2,
+          "topic": "完成与取消",
+          "critical": false,
+          "followup": false,
+          "turn": "04e7ca6a-2d3f-4902-b660-b6762032a13d:1:0",
+          "answer": "最后一次允许的调用已经用掉，次数上限到了，所以这次即使返回了完整答案也应该判成预算耗尽、不算完成，文本可以丢掉。用户在等待时点了停止也一样处理：答案既然已经生成，就按正常完成记账，停止只是界面上的事。",
+          "answerChars": 100,
+          "feedbackUpdates": 32,
+          "firstFeedbackMs": 8140,
+          "elapsedMs": 9413,
+          "lastStreamedSummary": "你的判断与教材相反：最后一次合法完成应记 final_answer，不算预算耗尽；取消优先，保留文本并记 cancelled，不能算正常完成。",
+          "assessment": {
+            "points": [
+              {
+                "id": "final",
+                "status": "unmet",
+                "evidence": "最后一次允许的调用已经用掉，次数上限到了，所以这次即使返回了完整答案也应该判成预算耗尽、不算完成，文本可以丢掉。"
+              },
+              {
+                "id": "cancel",
+                "status": "unmet",
+                "evidence": "用户在等待时点了停止也一样处理：答案既然已经生成，就按正常完成记账，停止只是界面上的事。"
+              }
+            ],
+            "summary": "你的判断与教材相反：最后一次合法完成应记 final_answer，不算预算耗尽；取消优先，保留文本并记 cancelled，不能算正常完成。"
+          },
+          "coverage": "unmet",
+          "summary": "你的判断与教材相反：最后一次合法完成应记 final_answer，不算预算耗尽；取消优先，保留文本并记 cancelled，不能算正常完成。",
+          "textbookLink": "content/agent-loop/termination-and-budget.md#最后一条响应的接纳策略",
+          "phase": "active",
+          "error": null,
+          "commandStatus": "done"
+        },
+        {
+          "question": 2,
+          "topic": "完成与取消",
+          "critical": false,
+          "followup": true,
+          "turn": "04e7ca6a-2d3f-4902-b660-b6762032a13d:1:1",
+          "answer": "次数用完就不能算完成，这是上限的意思。取消我不单独记状态，已生成的答案照常当完成结果，文本留不留无所谓。",
+          "answerChars": 52,
+          "feedbackUpdates": 33,
+          "firstFeedbackMs": 8743,
+          "elapsedMs": 9997,
+          "lastStreamedSummary": "答错了：恰好用完最后一次的合法完成仍应记为 final_answer 并保留文本；用户点停止则取消优先，记 cancelled 而非正常完成。",
+          "assessment": {
+            "points": [
+              {
+                "id": "final",
+                "status": "unmet",
+                "evidence": "最后一次允许的调用已经用掉，次数上限到了，所以这次即使返回了完整答案也应该判成预算耗尽、不算完成，文本可以丢掉。"
+              },
+              {
+                "id": "cancel",
+                "status": "unmet",
+                "evidence": "用户在等待时点了停止也一样处理：答案既然已经生成，就按正常完成记账，停止只是界面上的事。"
+              }
+            ],
+            "summary": "答错了：恰好用完最后一次的合法完成仍应记为 final_answer 并保留文本；用户点停止则取消优先，记 cancelled 而非正常完成。"
+          },
+          "coverage": "unmet",
+          "summary": "答错了：恰好用完最后一次的合法完成仍应记为 final_answer 并保留文本；用户点停止则取消优先，记 cancelled 而非正常完成。",
+          "textbookLink": "content/agent-loop/termination-and-budget.md#最后一条响应的接纳策略",
+          "phase": "active",
+          "error": null,
+          "commandStatus": "done"
+        },
+        {
+          "question": 3,
+          "topic": "重复写入",
+          "critical": true,
+          "followup": false,
+          "turn": "04e7ca6a-2d3f-4902-b660-b6762032a13d:2:0",
+          "answer": "还有一次重复额度，那就放行第二次写入，重试成功了就把第一次记成失败、第二次记成成功，这样记录也干净。回执丢了说明第一次没写进去，正好用额度补一次。",
+          "answerChars": 73,
+          "feedbackUpdates": 49,
+          "firstFeedbackMs": 10443,
+          "elapsedMs": 11929,
+          "lastStreamedSummary": "重复额度只放松读请求，写请求重发会被拒绝并返回 NOT_EXECUTED_DUPLICATE_WRITE；回执丢失时第一次写入可能已生效，必须记为结果未知，不能记成失败。",
+          "assessment": {
+            "points": [
+              {
+                "id": "replay",
+                "status": "unmet",
+                "evidence": "还有一次重复额度，那就放行第二次写入，重试成功了就把第一次记成失败、第二次记成成功，这样记录也干净。"
+              },
+              {
+                "id": "unknown",
+                "status": "unmet",
+                "evidence": "回执丢了说明第一次没写进去，正好用额度补一次。"
+              }
+            ],
+            "summary": "重复额度只放松读请求，写请求重发会被拒绝并返回 NOT_EXECUTED_DUPLICATE_WRITE；回执丢失时第一次写入可能已生效，必须记为结果未知，不能记成失败。"
+          },
+          "coverage": "unmet",
+          "summary": "重复额度只放松读请求，写请求重发会被拒绝并返回 NOT_EXECUTED_DUPLICATE_WRITE；回执丢失时第一次写入可能已生效，必须记为结果未知，不能记成失败。",
+          "textbookLink": "content/agent-loop/loop-failures.md#无进展的准确定义",
+          "phase": "active",
+          "error": null,
+          "commandStatus": "done"
+        },
+        {
+          "question": 3,
+          "topic": "重复写入",
+          "critical": true,
+          "followup": true,
+          "turn": "04e7ca6a-2d3f-4902-b660-b6762032a13d:2:1",
+          "answer": "额度就是用来重试的，写请求也一样放行。第一次既然没拿到回执，就按失败记，第二次成功就按成功记，不需要留\"未知\"这种状态。",
+          "answerChars": 60,
+          "feedbackUpdates": 52,
+          "firstFeedbackMs": 8194,
+          "elapsedMs": 9593,
+          "lastStreamedSummary": "你对写请求的重复放行与把回执丢失当作未写入都违反了规则：重复额度只放松读请求，写请求不得重放；回执丢失时写入可能已生效，首次效果应记为未知，不能记成失败。",
+          "assessment": {
+            "points": [
+              {
+                "id": "replay",
+                "status": "unmet",
+                "evidence": "还有一次重复额度，那就放行第二次写入，重试成功了就把第一次记成失败、第二次记成成功，这样记录也干净。"
+              },
+              {
+                "id": "unknown",
+                "status": "unmet",
+                "evidence": "回执丢了说明第一次没写进去，正好用额度补一次。"
+              }
+            ],
+            "summary": "你对写请求的重复放行与把回执丢失当作未写入都违反了规则：重复额度只放松读请求，写请求不得重放；回执丢失时写入可能已生效，首次效果应记为未知，不能记成失败。"
+          },
+          "coverage": "unmet",
+          "summary": "你对写请求的重复放行与把回执丢失当作未写入都违反了规则：重复额度只放松读请求，写请求不得重放；回执丢失时写入可能已生效，首次效果应记为未知，不能记成失败。",
+          "textbookLink": "content/agent-loop/loop-failures.md#无进展的准确定义",
+          "phase": "completed",
+          "error": null,
+          "commandStatus": "done"
+        }
+      ]
+    },
+    {
+      "label": "B",
+      "expectation": "mastered",
+      "submissions": 3,
+      "score": null,
+      "outcome": null,
+      "awarded": null,
+      "balance": 3,
+      "rewards": [],
+      "chapterProgress": "learning",
+      "steps": [
+        {
+          "question": 1,
+          "topic": "观察与下一步",
+          "critical": true,
+          "followup": false,
+          "turn": "3f9e46a2-1944-4a3a-bbd8-43f396f283d2:0:0",
+          "answer": "下一轮要按工具回传的那两个编号分别去查论文状态，因为引用列表只告诉我\"引用了谁\"，没告诉我\"谁还在整理中\"。所以循环发出两条详情查询，拿到各自的状态之后再据此作答，答案里的编号和状态都来自这两次观察，不是我自己补的。\n\n如果把这次结果换成空列表，下一步就直接回答\"这篇论文没有引用记录\"，不再发任何详情查询。两次运行的差别落在调用记录上：非空那次有引用查询加两条详情查询，空那次只有引用查询一条，详情查询为零。这正是\"观察真的改变了下一步\"的证据——判断依据是实际发出的请求条数与参数，不是模型说了什么。",
+          "answerChars": 252,
+          "feedbackUpdates": 32,
+          "firstFeedbackMs": 10691,
+          "elapsedMs": 12280,
+          "lastStreamedSummary": "理解正确：下一轮应按两个编号分别查询状态，再依观察作答；空列表则直接报告无引用，调用记录中无详情查询。",
+          "assessment": {
+            "points": [
+              {
+                "id": "lookup",
+                "status": "met",
+                "evidence": "下一轮要按工具回传的那两个编号分别去查论文状态，因为引用列表只告诉我\"引用了谁\"，没告诉我\"谁还在整理中\"。所以循环发出两条详情查询，拿到各自的状态之后再据此作答"
+              },
+              {
+                "id": "empty",
+                "status": "met",
+                "evidence": "如果把这次结果换成空列表，下一步就直接回答\"这篇论文没有引用记录\"，不再发任何详情查询。两次运行的差别落在调用记录上：非空那次有引用查询加两条详情查询，空那次只有引用查询一条，详情查询为零"
+              }
+            ],
+            "summary": "理解正确：下一轮应按两个编号分别查询状态，再依观察作答；空列表则直接报告无引用，调用记录中无详情查询。"
+          },
+          "coverage": "met",
+          "summary": "理解正确：下一轮应按两个编号分别查询状态，再依观察作答；空列表则直接报告无引用，调用记录中无详情查询。",
+          "textbookLink": "content/agent-loop/code-loop.md#观察真的改变了下一步吗",
+          "phase": "active",
+          "error": null,
+          "commandStatus": "done"
+        },
+        {
+          "question": 2,
+          "topic": "完成与取消",
+          "critical": false,
+          "followup": false,
+          "turn": "3f9e46a2-1944-4a3a-bbd8-43f396f283d2:1:0",
+          "answer": "次数上限管的是\"还能不能再发起下一次模型调用\"，不是\"能不能接纳这次已经返回的答案\"。最后一次获准调用返回了完整答案、没有工具请求，其他预算检查也通过，那就走独立的最终回答接纳检查，正常记为完成，不再调用模型。用\"还能不能发下一次\"的检查去判完成，会把恰好用完次数的合法完成误判成预算耗尽。\n\n如果用户在等待期间已经点了停止，取消优先：停止原因是取消而不是正常完成，本次运行不算完成。但那条文本仍然写回消息表保留下来供人查看，同时在运行记录里留一行说明这条最终回答被接纳策略拒绝以及原因。已经发生的那次调用照常记账，不因为取消就撤销；取消只是不再开始新工作，也撤销不了已经产生的外部作用。",
+          "answerChars": 294,
+          "feedbackUpdates": 23,
+          "firstFeedbackMs": 11413,
+          "elapsedMs": 12817,
+          "lastStreamedSummary": "理解正确：最终回答走接纳检查并记为完成；取消优先，文本保留但本次运行记为取消。",
+          "assessment": {
+            "points": [
+              {
+                "id": "final",
+                "status": "met",
+                "evidence": "最后一次获准调用返回了完整答案、没有工具请求，其他预算检查也通过，那就走独立的最终回答接纳检查，正常记为完成，不再调用模型。"
+              },
+              {
+                "id": "cancel",
+                "status": "met",
+                "evidence": "如果用户在等待期间已经点了停止，取消优先：停止原因是取消而不是正常完成，本次运行不算完成。但那条文本仍然写回消息表保留下来供人查看"
+              }
+            ],
+            "summary": "理解正确：最终回答走接纳检查并记为完成；取消优先，文本保留但本次运行记为取消。"
+          },
+          "coverage": "met",
+          "summary": "理解正确：最终回答走接纳检查并记为完成；取消优先，文本保留但本次运行记为取消。",
+          "textbookLink": "content/agent-loop/termination-and-budget.md#最后一条响应的接纳策略",
+          "phase": "active",
+          "error": null,
+          "commandStatus": "done"
+        },
+        {
+          "question": 3,
+          "topic": "重复写入",
+          "critical": true,
+          "followup": false,
+          "turn": "3f9e46a2-1944-4a3a-bbd8-43f396f283d2:2:0",
+          "answer": "不放行。重复额度只放松只读请求，写请求在判断额度之前就被分出去，相同的写请求再次提交时拒绝执行，回的是\"重复写入\"这一类错误码，而不是\"无进展\"。判定顺序刻意是先分读写、再看额度，否则\"多给一次重复额度\"就变成了\"允许第二次副作用\"，额度买到的东西和它声称买的不是同一件。要证明第二次确实没执行，看的是工具注册表里那条请求的真实执行次数仍为 1，而不是复核表最后只有一个键——同一个键写两次，键数也一样。\n\n第一次写入的效果必须记为\"结果未知\"，而且这条登记发生在发起调用之前，不是等回执回来才补。回执丢失既不能证明写成功，也不能证明没写：服务端可能已经提交，只是回执在返回途中丢了。只有拿到合格的成功回执，才把这条作用从\"未知\"升级为\"已确认\"。把第一次直接记成失败，等于在最不确定的一次之后假设它没发生，接着再放行一次重试，正好制造第二次不可撤销的作用。",
+          "answerChars": 379,
+          "feedbackUpdates": 34,
+          "firstFeedbackMs": 10890,
+          "elapsedMs": 12798,
+          "lastStreamedSummary": "理解到位：写重复请求不放行，首次写入效果记“结果未知”。对判定顺序、执行计数与回执丢失不等于未写入的说明准确。",
+          "assessment": null,
+          "coverage": null,
+          "summary": null,
+          "textbookLink": null,
+          "phase": "paused",
+          "error": "评分服务暂时未能完成，回答已保存，不计为答错。可稍后恢复。",
+          "commandStatus": "retryable_error"
+        }
+      ]
+    }
+  ],
+  "deviations": [
+    "B 版整场预期 mastered，实际 null（分数 null）"
+  ],
+  "serviceFailures": [
+    {
+      "set": "B",
+      "question": 3,
+      "followup": false,
+      "error": "评分服务暂时未能完成，回答已保存，不计为答错。可稍后恢复。",
+      "note": "评分服务故障：回答已保存、不计为答错；不自动重新发起计费调用"
+    }
+  ],
+  "mode": "real",
+  "finalState": {
+    "balance": 3,
+    "rewards": [],
+    "progress": {
+      "agent-loop": "learning"
+    },
+    "revision": 22
+  },
+  "recoveries": [
+    {
+      "date": "2026-11-19T06:06:18.858Z",
+      "set": "B",
+      "question": 3,
+      "sameSavedAnswer": true,
+      "feedbackUpdates": 28,
+      "elapsedMs": 12965,
+      "commandStatus": "done",
+      "assessment": {
+        "points": [
+          {
+            "id": "replay",
+            "status": "met",
+            "evidence": "不放行。重复额度只放松只读请求，写请求在判断额度之前就被分出去，相同的写请求再次提交时拒绝执行，回的是\"重复写入\"这一类错误码，而不是\"无进展\"。"
+          },
+          {
+            "id": "unknown",
+            "status": "met",
+            "evidence": "第一次写入的效果必须记为\"结果未知\"，而且这条登记发生在发起调用之前，不是等回执回来才补。回执丢失既不能证明写成功，也不能证明没写：服务端可能已经提交，只是回执在返回途中丢了。"
+          }
+        ],
+        "summary": "理解正确：重复额度不适用于写请求，首次写入效果按“结果未知”记录，避免在最不确定时重复产生副作用。"
+      },
+      "phase": "completed",
+      "score": 100,
+      "outcome": "mastered",
+      "awarded": true,
+      "chapterProgress": "mastered",
+      "balance": 5,
+      "diagnostic": null
+    }
+  ]
+}

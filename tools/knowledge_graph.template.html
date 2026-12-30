@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentAtlas · 知识库关系图</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#10151b);--panel:light-dark(#fff,#18212b);--fg:light-dark(#172232,#e5ebf3);--muted:light-dark(#56677b,#a8b8ca);--line:light-dark(#cdd6e0,#394a5d);--accent:light-dark(#215bb7,#86b4ff);--added:light-dark(#147342,#74d39a);--removed:light-dark(#b32d38,#ff8993);--modified:light-dark(#966300,#f1c66d);--content:light-dark(#7048af,#c0a4ff);--selected:light-dark(#edf3ff,#243952)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif}button,input,select{font:inherit}button,select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:7px;padding:7px 11px}button{cursor:pointer}button:hover{border-color:var(--accent)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:20px;font-weight:600}h2{font-size:16px}h3{font-size:14px}header{padding:20px 24px 14px;border-bottom:1px solid var(--line);background:var(--panel)}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted)}.title-row,.toolbar,.legend,.versions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.title-row{justify-content:space-between;margin:4px 0 12px}.muted{color:var(--muted)}.toolbar{gap:16px}.versions{gap:16px}label{display:inline-flex;align-items:center;gap:6px}input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}.legend{gap:14px;margin-top:12px;font-size:12px}.legend span{display:inline-flex;align-items:center;gap:5px}.swatch{width:10px;height:10px;border-radius:2px;background:var(--line)}.added{color:var(--added)}.removed{color:var(--removed)}.modified{color:var(--modified)}.content{color:var(--content)}.swatch.added{background:var(--added)}.swatch.removed{background:var(--removed)}.swatch.modified{background:var(--modified)}.swatch.content{background:var(--content)}.line-sample{width:24px;border-top:2px solid var(--muted)}.line-sample.curr{border-color:var(--added)}.line-sample.last{border-color:var(--removed)}.line-sample.reference{border-top-style:dashed}.line-sample.bonus{border-top-style:dotted}.summary{margin-top:9px;color:var(--muted);font-size:12px}#error{padding:12px 24px;background:var(--panel);color:var(--removed);border-bottom:1px solid var(--removed)}[hidden]{display:none!important}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 340px}.canvas-pane{min-width:0;position:relative}.canvas-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 18px}.canvas-tools select{max-width:min(380px,100%)}.canvas-tools label{min-width:0}.zoom{margin-left:auto;display:flex;gap:6px;align-items:center}.zoom button{padding:5px 10px}#graph{display:block;width:100%;height:calc(100vh - 265px);min-height:440px;touch-action:none;cursor:grab}#graph.dragging{cursor:grabbing}.canvas-hint{padding:8px 18px 14px;color:var(--muted);font-size:12px}.inspector{border-left:1px solid var(--line);background:var(--panel);padding:20px;overflow-wrap:anywhere}.inspector>section{margin-top:20px}.inspector h3{margin-bottom:8px}.inspector .version-label{font-size:11px;color:var(--muted);margin-top:12px}.inspector ul{padding-left:19px;margin:8px 0}.inspector li{margin:5px 0}.field{padding:9px 0;border-bottom:1px solid var(--line)}.field-name{font-weight:600}.value{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;margin-top:4px}.badge{display:inline-block;border:1px solid currentColor;border-radius:4px;padding:1px 5px;font-size:11px}.node rect{fill:var(--panel);stroke:var(--line);stroke-width:1.3;rx:10}.node text{fill:var(--fg);pointer-events:none}.node .meta{font-size:12px;fill:var(--muted)}.node .title{font-size:16px;font-weight:500}.node .tag{font-size:11px}.node{cursor:pointer}.node.selected rect{fill:var(--selected);stroke:var(--accent);stroke-width:3}.node.added rect{stroke:var(--added);stroke-width:2}.node.removed rect{stroke:var(--removed);stroke-width:2;stroke-dasharray:6 3}.node.modified rect{stroke:var(--modified);stroke-width:2}.node.content rect{stroke:var(--content);stroke-width:2}.node:focus-visible{outline:none}.node:focus-visible rect{stroke:var(--accent);stroke-width:3}.edge{fill:none;stroke:var(--muted);stroke-width:1.3;opacity:.45}.edge.reference{stroke-dasharray:7 4}.edge.bonus{stroke-dasharray:2 5}.edge.curr{stroke:var(--added);stroke-width:2.5;opacity:1}.edge.last{stroke:var(--removed);stroke-width:2.5;opacity:1}.edge.related{opacity:1;stroke-width:2.2}.dimmed{opacity:.16}.node.dimmed{opacity:.55}#empty{position:absolute;inset:100px 20px auto;text-align:center;color:var(--muted)}code{font-size:12px;overflow-wrap:anywhere}footer{padding:12px 24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.link-button{padding:2px 0;border:0;border-radius:0;color:var(--accent);text-align:left;background:transparent}.baseline-info{font-size:12px;color:var(--muted)}@media(max-width:900px){.workspace{grid-template-columns:1fr}.inspector{border-left:0;border-top:1px solid var(--line)}#graph{height:62vh;min-height:360px}.title-row{align-items:flex-start}.zoom{margin-left:0}header{padding:16px}.canvas-tools{padding:12px}.toolbar{gap:10px}.canvas-tools label{width:100%}.canvas-tools select{flex:1;min-width:0}.baseline-info{width:100%}}
+.focus-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:0 18px 12px;font-size:12px}
+.focus-tools fieldset{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:6px 10px;border:1px solid var(--line);border-radius:7px}
+.focus-tools legend{padding:0 4px;color:var(--muted)}
+.focus-tools input[type=number]{width:66px;padding:5px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:5px;font:inherit}
+#focus-status{color:var(--muted)}
+.node,.edge,header .legend,header .title-row,.summary,.baseline-info,footer{transition:opacity .15s ease}
+.node.related rect{fill:var(--selected);filter:drop-shadow(0 0 4px var(--accent))}
+.node.selected rect{fill:var(--selected);stroke:var(--accent);stroke-width:4;filter:drop-shadow(0 0 6px var(--accent))}
+.edge.related{opacity:1;stroke-width:3.5}
+.edge.shared.related{stroke:var(--fg)}
+.edge.dimmed{opacity:.06}
+.node.dimmed{opacity:.13}
+.focus-mode header .legend,.focus-mode header .title-row,.focus-mode .summary,.focus-mode .baseline-info,.focus-mode footer{opacity:.35}
+@media(prefers-reduced-motion:reduce){.node,.edge,header .legend,header .title-row,.summary,.baseline-info,footer{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">AGENTATLAS / KNOWLEDGE MAP</div>
+  <div class="title-row"><h1>知识库关系图</h1><span id="connection" class="muted" role="status">正在读取数据</span></div>
+  <div class="toolbar">
+    <div class="versions" aria-label="显示版本">
+      <label><input id="show-current" type="checkbox" checked>curr 当前工作目录</label>
+      <label><input id="show-last" type="checkbox" checked>last 上次确认版本</label>
+    </div>
+    <div class="baseline-info" id="baseline-info"></div>
+  </div>
+  <div class="legend" aria-label="变化图例">
+    <span><i class="swatch"></i>未变化</span><span><i class="swatch added"></i>＋新增</span><span><i class="swatch removed"></i>−删除</span><span><i class="swatch modified"></i>△结构／关系修改</span><span><i class="swatch content"></i>文 内容更新</span>
+    <span><i class="line-sample curr"></i>curr 连线（叠加时仅当前）</span><span><i class="line-sample last"></i>last 连线（叠加时仅旧版）</span><span><i class="line-sample"></i>叠加时两版共有</span>
+    <span><i class="line-sample"></i>前置／学习关系</span><span><i class="line-sample reference"></i>引用</span><span><i class="line-sample bonus"></i>拓展</span>
+  </div>
+  <div class="summary" id="summary" aria-live="polite"></div>
+</header>
+<div id="error" role="alert" hidden></div>
+<main class="workspace">
+  <section class="canvas-pane" aria-label="关系图画布">
+    <div class="canvas-tools">
+      <label for="node-picker">定位章节<select id="node-picker" aria-label="定位章节"><option value="">全部节点</option></select></label>
+      <div class="zoom"><button id="zoom-out" aria-label="缩小">−</button><span id="zoom-value">100%</span><button id="zoom-in" aria-label="放大">＋</button><button id="fit">适应画布</button><button id="clear-selection">取消选中</button></div>
+    </div>
+    <div class="focus-tools">
+      <fieldset><legend>点击节点时高亮的关系（可多选）</legend>
+        <label><input id="highlight-study" type="checkbox" checked><i class="line-sample"></i>实线 · 前置／学习关系</label>
+        <label><input id="highlight-reference" type="checkbox"><i class="line-sample reference"></i>长虚线 · 引用</label>
+        <label><input id="highlight-bonus" type="checkbox"><i class="line-sample bonus"></i>点虚线 · 拓展</label>
+      </fieldset>
+      <label for="zoom-speed">缩放速度 <input id="zoom-speed" type="number" min="0.25" max="5" step="0.25" value="2.5" aria-describedby="zoom-speed-help"> ×</label>
+      <span id="zoom-speed-help" class="muted">1× = 上一版速度；范围 0.25–5×</span>
+      <span id="focus-status" role="status">选中节点后聚焦直接相连的关系；Esc 取消</span>
+    </div>
+    <svg id="graph" role="group" aria-label="可缩放的知识库关系图，节点支持键盘选择"><defs></defs><g id="viewport"><g id="edges"></g><g id="nodes"></g></g></svg>
+    <div id="empty" hidden>该版本没有可显示的节点。</div>
+    <div class="canvas-hint">拖动画布平移 · 滚轮缩放 · 点击节点查看前后变化 · curr 实线为必要前置；last 保留历史关系。开启还需教材发布与技能点</div>
+  </section>
+  <aside class="inspector" aria-label="节点与版本详情" aria-live="polite">
+    <h2 id="detail-title">选择一个节点</h2><div id="detail-status" class="muted"></div>
+    <section><h3>学习目标</h3><div id="detail-goal" class="value">点击节点查看目标、文件进度及变化。</div></section>
+    <section><h3>curr / last 差异</h3><div id="detail-diff"></div></section>
+    <section><h3>相关节点</h3><div id="detail-relations"></div></section>
+  </aside>
+</main>
+<footer>大纲是唯一关系来源。正文进度表示文件已编写，不代表已经评审或掌握。刷新、构建和预览都不会覆盖 last；确认阶段版本时运行 <code>python3 tools/knowledge_graph.py baseline --label "版本说明"</code>。</footer>
+<script id="graph-data" type="application/json">__GRAPH_DATA__</script>
+<script>
+(() => {
+  let data=JSON.parse(document.getElementById('graph-data').textContent);
+  const $=id=>document.getElementById(id);
+  const svg=$('graph'),viewport=$('viewport'),edgeLayer=$('edges'),nodeLayer=$('nodes');
+  const currentBox=$('show-current'),lastBox=$('show-last'),picker=$('node-picker');
+  const relationBoxes=['study','reference','bonus'].map(kind=>[kind,$('highlight-'+kind)]);
+  let zoomSpeed=2.5;
+  // 偏好仅保存在本机；浏览器禁止存储时仍可正常使用本页。
+  try{const saved=JSON.parse(localStorage.getItem('agent-atlas-graph-preferences')||'null');if(saved){if(saved.zoomVersion===2&&Number.isFinite(saved.zoomSpeed)&&saved.zoomSpeed>=.25&&saved.zoomSpeed<=5)zoomSpeed=saved.zoomSpeed;if(Array.isArray(saved.highlightKinds))for(const [kind,box] of relationBoxes)box.checked=saved.highlightKinds.includes(kind);}}catch{}
+  $('zoom-speed').value=zoomSpeed;
+  function savePreferences(){try{localStorage.setItem('agent-atlas-graph-preferences',JSON.stringify({zoomVersion:2,zoomSpeed,highlightKinds:relationBoxes.filter(([,box])=>box.checked).map(([kind])=>kind)}));}catch{}}
+  // 本轮将旧速度偏好迁移到 2.5×；之后手动调整仍会保存。
+  savePreferences();
+  function matchesHighlight(edge){return relationBoxes.some(([kind,box])=>box.checked&&edge.kind===kind)&&(edge.from===selected||edge.to===selected);}
+  const ns='http://www.w3.org/2000/svg';
+  const names={unchanged:'未变化',added:'新增',removed:'删除',modified:'结构／关系修改',content:'内容更新'};
+  const kindNames={study:'前置／学习关系',reference:'引用',bonus:'拓展'};
+  const fields={number:'章号',title:'标题',kind:'节点类型',goal:'学习目标',sections:'小节安排',relations:'关联关系'};
+  let selected=null,visibleNodes=new Map(),currentNodes=new Map(),lastNodes=new Map(),edges=[];
+  let scale=1,tx=0,ty=0,drag=null,bounds={width:1,height:1};
+  const live=__GRAPH_LIVE__;
+  function el(tag,attrs={}){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e;}
+  function text(tag,value,className){const e=document.createElement(tag);if(className)e.className=className;e.textContent=value;return e;}
+  function edgeKey(e){return JSON.stringify([e.from,e.to,e.kind]);}
+  function comparison(){return currentBox.checked&&lastBox.checked&&!!data.last;}
+  function position(id){const p=data.positions[id];return {x:35+p[0]*290,y:35+p[1]*135};}
+  function effectiveStatus(id){return comparison()?data.diff.nodes[id]?.status||'unchanged':'unchanged';}
+  function transform(){viewport.setAttribute('transform',`translate(${tx},${ty}) scale(${scale})`);$('zoom-value').textContent=Math.round(scale*100)+'%';}
+  function fit(){const r=svg.getBoundingClientRect();scale=Math.min(1.1,(r.width-30)/bounds.width,(r.height-30)/bounds.height);scale=Math.max(.12,scale);tx=(r.width-bounds.width*scale)/2;ty=(r.height-bounds.height*scale)/2;transform();}
+  function zoom(factor,cx,cy){const r=svg.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const next=Math.min(2.5,Math.max(.12,scale*factor));tx=cx-(cx-tx)*next/scale;ty=cy-(cy-ty)*next/scale;scale=next;transform();}
+  function wrapTitle(value){const lines=[];let line='',width=0;for(const token of value.match(/[A-Za-z0-9]+(?:[.-][A-Za-z0-9]+)*|./gu)||[]){const w=[...token].reduce((sum,c)=>sum+(c.charCodeAt(0)>255?1:.55),0);if(line&&width+w>13){lines.push(line);line='';width=0;}line+=token;width+=w;}if(line)lines.push(line);return lines;}
+  function render(reset=false){
+    currentNodes=new Map(data.current.nodes.map(n=>[n.id,n]));lastNodes=new Map((data.last?.nodes||[]).map(n=>[n.id,n]));
+    lastBox.disabled=!data.last;if(!data.last){lastBox.checked=false;currentBox.checked=true;}
+    visibleNodes=new Map();if(lastBox.checked)for(const [id,n] of lastNodes)visibleNodes.set(id,n);if(currentBox.checked)for(const [id,n] of currentNodes)visibleNodes.set(id,n);
+    if(selected&&!visibleNodes.has(selected))selected=null;
+    if(comparison())edges=data.diff.edges;else edges=(currentBox.checked?data.current.edges:data.last?.edges||[]).map(e=>({...e,status:'unchanged'}));
+    // 布局始终取两版并集，切换版本不移动共同节点或改变自动缩放基准。
+    const positions=Object.values(data.positions);bounds={width:Math.max(0,...positions.map(p=>p[0]))*290+310,height:Math.max(0,...positions.map(p=>p[1]))*135+155};
+    nodeLayer.replaceChildren();edgeLayer.replaceChildren();svg.querySelector('defs').replaceChildren();
+    for(const [version,color] of Object.entries({shared:'muted',curr:'added',last:'removed'})){
+      const marker=el('marker',{id:'arrow-'+version,viewBox:'0 0 8 8',refX:7,refY:4,markerWidth:6,markerHeight:6,orient:'auto'});
+      const path=el('path',{d:'M0 0 L8 4 L0 8 Z'});path.style.fill=`var(--${color})`;marker.append(path);svg.querySelector('defs').append(marker);
+    }
+    for(const edge of edges){
+      const version=comparison()?(edge.status==='added'?'curr':edge.status==='removed'?'last':'shared'):(currentBox.checked?'curr':'last');
+      const a=position(edge.from),b=position(edge.to),forward=b.x>a.x;
+      const x1=a.x+(forward?240:0),x2=b.x+(forward?0:240),y1=a.y+51,y2=b.y+51;
+      const bend=forward?Math.max(45,Math.abs(x2-x1)*.45):-70;
+      const offset=edge.kind==='reference'?-24:edge.kind==='bonus'?24:0;
+      const path=el('path',{d:`M${x1},${y1} C${x1+bend},${y1+offset} ${x2-bend},${y2+offset} ${x2},${y2}`,'class':`edge ${edge.kind} ${version}`,'marker-end':`url(#arrow-${version})`});
+      path.dataset.from=edge.from;path.dataset.to=edge.to;path.dataset.kind=edge.kind;path.dataset.status=edge.status;path.dataset.version=version;
+      const title=el('title');title.textContent=`${visibleNodes.get(edge.from)?.title} → ${visibleNodes.get(edge.to)?.title} · ${kindNames[edge.kind]} · ${{curr:'curr 当前版本',last:'last 旧版本',shared:'两版共有'}[version]}`;path.append(title);edgeLayer.append(path);
+    }
+    for(const [id,node] of visibleNodes){
+      const p=position(id),status=effectiveStatus(id),g=el('g',{class:`node ${status}`,transform:`translate(${p.x},${p.y})`,role:'button',tabindex:0,'aria-label':`${node.number} ${node.title}，${names[status]}`});
+      g.dataset.id=id;g.dataset.status=status;g.append(el('rect',{width:240,height:105}));
+      const meta=el('text',{x:13,y:22,class:'meta'});meta.textContent=node.number+(node.kind==='bonus'?' · Bonus':` · 正文 ${node.written}/${node.total}`);g.append(meta);
+      const title=el('text',{x:13,y:46,class:'title'});const lines=wrapTitle(node.title);
+      lines.slice(0,2).forEach((line,i)=>{const t=el('tspan',{x:13,dy:i===0?0:20});t.textContent=line+(i===1&&lines.length>2?'…':'');title.append(t);});g.append(title);
+      const tag=el('text',{x:13,y:93,class:'tag'});tag.textContent=status==='unchanged'?'':({added:'＋ ',removed:'− ',modified:'△ ',content:'文 '}[status])+names[status];g.append(tag);
+      const hint=el('title');hint.textContent=node.title;g.append(hint);
+      g.addEventListener('click',()=>select(id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(id);}});nodeLayer.append(g);
+    }
+    picker.replaceChildren(new Option('全部节点',''));
+    for(const n of visibleNodes.values())picker.add(new Option(n.number+' · '+n.title,n.id));picker.value=selected||'';
+    $('baseline-info').textContent=data.last?`last：${data.last.label} · ${new Date(data.last.captured_at).toLocaleString()}`:'尚无基线，请先执行 baseline 命令';
+    const changed=Object.values(data.diff.nodes);const count=s=>changed.filter(n=>n.status===s).length;
+    $('summary').textContent=comparison()?`${visibleNodes.size} 个节点，${edges.length} 条关系 ｜ 新增 ${count('added')} · 删除 ${count('removed')} · 修改 ${count('modified')} · 仅内容更新 ${count('content')} ｜ 连线 ＋${edges.filter(e=>e.status==='added').length} / −${edges.filter(e=>e.status==='removed').length}`:`${currentBox.checked?'curr':'last'}：${visibleNodes.size} 个节点，${edges.length} 条关系${data.last?' · 同时勾选两个版本可对比':' · 初次使用无历史差异'}`;
+    $('empty').hidden=visibleNodes.size>0;highlight();detail();if(reset)fit();else transform();
+  }
+  function select(id,center=false){selected=id;picker.value=id||'';highlight();detail();if(center&&id){const p=position(id),r=svg.getBoundingClientRect();scale=Math.max(scale,.8);tx=r.width/2-(p.x+120)*scale;ty=r.height/2-(p.y+52)*scale;transform();}}
+  function highlight(){
+    const related=new Set(selected?[selected]:[]),matching=edges.filter(matchesHighlight);
+    for(const e of matching){related.add(e.from);related.add(e.to);}
+    document.body.classList.toggle('focus-mode',!!selected);
+    for(const g of nodeLayer.children){g.classList.toggle('selected',g.dataset.id===selected);g.classList.toggle('related',!!selected&&g.dataset.id!==selected&&related.has(g.dataset.id));g.classList.toggle('dimmed',!!selected&&!related.has(g.dataset.id));g.setAttribute('aria-pressed',String(g.dataset.id===selected));}
+    for(const p of edgeLayer.children){const yes=!!selected&&matchesHighlight(p.dataset);p.classList.toggle('related',yes);p.classList.toggle('dimmed',!!selected&&!yes);}
+    $('focus-status').textContent=selected?`高亮 ${related.size-1} 个相邻节点 · ${matching.length} 条连线${matching.length?'':'（当前选择下无匹配关系）'} · Esc 取消`:'选中节点后聚焦直接相连的关系；Esc 取消';
+  }
+  function describeField(node,key){if(!node)return '不存在';if(key==='sections')return node.sections.map(s=>`${s.title} → ${s.file}\n${s.scope}`).join('\n\n');if(key==='kind')return node.kind==='core'?'核心':'Bonus';return String(node[key]??'');}
+  function detail(){
+    $('detail-diff').replaceChildren();$('detail-relations').replaceChildren();
+    const node=visibleNodes.get(selected);if(!node){$('detail-title').textContent='选择一个节点';$('detail-status').textContent='未变化的节点只画一次，新增与删除会保留各自标记。';$('detail-goal').textContent='点击图中节点，或使用上方章节定位。';return;}
+    $('detail-title').textContent=node.number+' · '+node.title;$('detail-goal').textContent=node.goal;
+    const change=data.diff.nodes[selected];$('detail-status').textContent=(comparison()?names[change.status]+' · ':'')+(node.kind==='core'?`正文已编写 ${node.written}/${node.total} 节`:'免费拓展类别')+' · ID: '+node.id;
+    if(!comparison())$('detail-diff').append(text('p','同时勾选 curr 和 last 后显示差异。','muted'));
+    else if(['added','removed'].includes(change.status))$('detail-diff').append(text('p',change.status==='added'?'仅存在于 curr。':'仅存在于 last，当前版本已删除。',change.status));
+    else{
+      for(const field of change.fields){
+        if(field==='relations')continue;
+        const group=text('div','','field');group.append(text('div',fields[field],'field-name'));
+        group.append(text('div','last','version-label'),text('div',describeField(lastNodes.get(selected),field),'value'));
+        group.append(text('div','curr','version-label'),text('div',describeField(currentNodes.get(selected),field),'value'));$('detail-diff').append(group);
+      }
+      if(change.fields.includes('relations'))$('detail-diff').append(text('p','关联关系有变化，见下方新增／删除标记。','modified'));
+      if(change.files.length){const list=document.createElement('ul');for(const file of change.files)list.append(text('li',`${names[file.status]}：${file.path}`));$('detail-diff').append(text('h3','正文／配套文件变化'),list);}
+      if(!change.fields.length&&!change.files.length)$('detail-diff').append(text('p','与 last 一致。','muted'));
+    }
+    const relations=edges.filter(e=>e.from===selected||e.to===selected);
+    for(const e of relations){const other=e.from===selected?e.to:e.from;const n=visibleNodes.get(other);const row=document.createElement('div');const button=text('button',`${e.from===selected?'→':'←'} ${n.number} ${n.title}`,'link-button');button.addEventListener('click',()=>select(other,true));row.append(button,text('div',kindNames[e.kind]+(comparison()&&e.status!=='unchanged'?' · '+names[e.status]:''),'muted '+e.status));$('detail-relations').append(row);}
+    if(!relations.length)$('detail-relations').append(text('p','当前显示版本没有相邻关系。','muted'));
+  }
+  for(const box of [currentBox,lastBox])box.addEventListener('change',()=>{if(!currentBox.checked&&!lastBox.checked)box.checked=true;render();});
+  picker.addEventListener('change',()=>select(picker.value||null,true));$('clear-selection').addEventListener('click',()=>select(null));$('fit').addEventListener('click',fit);$('zoom-in').addEventListener('click',()=>zoom(1.25));$('zoom-out').addEventListener('click',()=>zoom(.8));
+  for(const [,box] of relationBoxes)box.addEventListener('change',()=>{savePreferences();highlight();});
+  $('zoom-speed').addEventListener('input',()=>{const input=$('zoom-speed');if(input.value!==''&&input.validity.valid){zoomSpeed=input.valueAsNumber;savePreferences();}});
+  for(const event of ['change','blur'])$('zoom-speed').addEventListener(event,()=>{$('zoom-speed').value=zoomSpeed;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')select(null);});
+  svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect();const pixels=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?r.height:1);if(!Number.isFinite(pixels)||pixels===0)return;const factor=Math.exp(-Math.max(-80,Math.min(80,pixels))*.001*zoomSpeed);zoom(factor,e.clientX-r.left,e.clientY-r.top);},{passive:false});
+  svg.addEventListener('pointerdown',e=>{if(e.target.closest('.node')||e.button!==0)return;drag={x:e.clientX,y:e.clientY,tx,ty};svg.setPointerCapture(e.pointerId);svg.classList.add('dragging');});
+  svg.addEventListener('pointermove',e=>{if(drag){tx=drag.tx+e.clientX-drag.x;ty=drag.ty+e.clientY-drag.y;transform();}});
+  for(const event of ['pointerup','pointercancel'])svg.addEventListener(event,()=>{drag=null;svg.classList.remove('dragging');});
+  new ResizeObserver(()=>transform()).observe(svg);
+  $('connection').textContent=live?'本地预览 · 自动同步':'独立 HTML · 生成时快照';
+  render(true);
+  async function poll(){
+    try{
+      const response=await fetch('/api/graph',{cache:'no-store'});const fresh=await response.json();
+      if(!response.ok)throw new Error(fresh.error||'读取失败');
+      $('error').hidden=true;$('connection').textContent='本地预览 · 已同步';
+      if(fresh.version!==data.version){data=fresh;render();}
+    }catch(error){$('error').hidden=false;$('error').textContent='同步失败，保留上次成功显示（不是当前最新）：'+error.message;$('connection').textContent='同步暂停';}
+    setTimeout(poll,2000);
+  }
+  if(live)setTimeout(poll,2000);
+})();
+</script>
+</body>
+</html>

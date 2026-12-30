@@ -1,0 +1,84 @@
+{
+  "model": "deepseek-v4-pro",
+  "steps": [
+    {
+      "question": 1,
+      "followup": 0,
+      "phase": "active",
+      "nextQuestion": 2,
+      "nextFollowup": 0,
+      "coverage": [
+        {
+          "topic": "请求与执行",
+          "status": "met"
+        }
+      ],
+      "elapsedMs": 8455
+    },
+    {
+      "question": 2,
+      "followup": 0,
+      "phase": "active",
+      "nextQuestion": 2,
+      "nextFollowup": 1,
+      "coverage": [
+        {
+          "topic": "请求与执行",
+          "status": "met"
+        },
+        {
+          "topic": "结果对应",
+          "status": "insufficient"
+        }
+      ],
+      "elapsedMs": 5375
+    },
+    {
+      "question": 2,
+      "followup": 1,
+      "phase": "active",
+      "nextQuestion": 3,
+      "nextFollowup": 0,
+      "coverage": [
+        {
+          "topic": "请求与执行",
+          "status": "met"
+        },
+        {
+          "topic": "结果对应",
+          "status": "met"
+        }
+      ],
+      "elapsedMs": 7159
+    },
+    {
+      "question": 3,
+      "followup": 0,
+      "phase": "completed",
+      "nextQuestion": 3,
+      "nextFollowup": 0,
+      "coverage": [
+        {
+          "topic": "请求与执行",
+          "status": "met"
+        },
+        {
+          "topic": "结果对应",
+          "status": "met"
+        },
+        {
+          "topic": "重试边界",
+          "status": "met"
+        }
+      ],
+      "elapsedMs": 8166
+    }
+  ],
+  "phase": "completed",
+  "outcome": "mastered",
+  "score": 100,
+  "balance": 4,
+  "awarded": true,
+  "verification": "真实 DeepSeek Pro 固定样本，通过本地同源 HTTP API；不是浏览器模拟响应。",
+  "limits": "仅一场样本，不代表评分可靠性已校准。浏览器自动化另用确定性评估器。"
+}

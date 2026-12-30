@@ -1,0 +1,59 @@
+{
+  "model": "deepseek-v4-pro",
+  "chapter": "llm-foundations",
+  "initialProgress": {},
+  "steps": [
+    {
+      "question": 1,
+      "elapsedMs": 7761,
+      "phase": "active",
+      "coverage": [
+        {
+          "topic": "上下文范围",
+          "status": "met"
+        }
+      ]
+    },
+    {
+      "question": 2,
+      "elapsedMs": 12876,
+      "phase": "active",
+      "coverage": [
+        {
+          "topic": "上下文范围",
+          "status": "met"
+        },
+        {
+          "topic": "模型选择",
+          "status": "met"
+        }
+      ]
+    },
+    {
+      "question": 3,
+      "elapsedMs": 9849,
+      "phase": "completed",
+      "coverage": [
+        {
+          "topic": "上下文范围",
+          "status": "met"
+        },
+        {
+          "topic": "模型选择",
+          "status": "met"
+        },
+        {
+          "topic": "事实与证据",
+          "status": "met"
+        }
+      ]
+    }
+  ],
+  "outcome": "mastered",
+  "score": 100,
+  "balanceAfterPass": 5,
+  "chapter03AfterManualUnlock": "learning",
+  "balanceAfterUnlock": 4,
+  "verification": "真实 DeepSeek Pro，经本机 HTTP API，新身份从空白进度开始。3 次真实评分，随后手动开启 03。未修改用户已有身份或进度。",
+  "limits": "单场固定正向样本，不代表评分质量完成校准。03/04 教材和考核仍待补充。"
+}

@@ -1,0 +1,118 @@
+{
+  "date": "2026-11-13T06:46:55.911Z",
+  "model": "deepseek-v4-pro",
+  "verification": "真实 DeepSeek，经本机 HTTP API 与新建隔离身份；不改用户已有进度。",
+  "limits": "固定正向样本用于联调，不代表评分质量完成校准。",
+  "steps": [
+    {
+      "chapter": "llm-foundations",
+      "question": 1,
+      "firstFeedbackMs": 10286,
+      "feedbackChunks": 24,
+      "elapsedMs": 11377,
+      "phase": "active",
+      "feedback": {
+        "topic": "上下文范围",
+        "status": "met",
+        "summary": "你已理解存储、提供、利用三个阶段，并知道上下文预算需要包括历史/指令/资料和输出。",
+        "criterion": "区分应用存储与本次输入；上下文预算包含相关历史、指令/资料及输出空间。",
+        "path": "content/llm-foundations/context-window.md",
+        "anchor": "模型当前能看见什么",
+        "answer": "数据库保存历史不等于模型看到。应用必须实际把相关历史、任务指令和资料放进本次请求，或让服务加载。上下文预算包含这些输入并要预留输出空间，不能只算最后一句问题。"
+      }
+    },
+    {
+      "chapter": "llm-foundations",
+      "question": 2,
+      "firstFeedbackMs": 12695,
+      "feedbackChunks": 40,
+      "elapsedMs": 13969,
+      "phase": "active",
+      "feedback": {
+        "topic": "模型选择",
+        "status": "met",
+        "summary": "理解正确：你指出不能只看榜单和单次价格，需要固定任务、材料和验收标准进行多次比较；质量达标后还要比较总成本、重试和延迟，抓住了关键。",
+        "criterion": "用固定的代表性任务和验收要求比较质量，再权衡成功任务成本、延迟等约束。",
+        "path": "content/llm-foundations/model-selection-basics.md",
+        "anchor": "设计一个足够小但有代表性的比较",
+        "answer": "不能只看榜单或单次价格。固定代表性任务、相同输入资料和质量验收标准比较模型，多次运行看是否稳定达标。质量过门槛之后再比较成功任务的总成本、重试次数和延迟，便宜但经常重试可能更贵。"
+      }
+    },
+    {
+      "chapter": "llm-foundations",
+      "question": 3,
+      "firstFeedbackMs": 6014,
+      "feedbackChunks": 31,
+      "elapsedMs": 7516,
+      "phase": "completed",
+      "feedback": {
+        "topic": "事实与证据",
+        "status": "met",
+        "summary": "回答准确：强调长解释和自信不等于事实，要求核验出处与原文支持，并明确缺证据时说明推断与待验证项。",
+        "criterion": "解释与自信不能替代证据；核查出处是否支持具体结论，证据不足应明确缺口而不编造。",
+        "path": "content/llm-foundations/limitations-hallucination.md",
+        "anchor": "把一个回答拆成可核验的断言",
+        "answer": "长解释和自信语气只是生成文本，不证明事实正确。必须核验链接出处真实有效，并逐条核查原文是否支持具体断言。缺少实验结果就明确哪些是推断、不确定原因和需要补的验证，不能编造结果。"
+      }
+    },
+    {
+      "chapter": "prompt-design",
+      "question": 1,
+      "firstFeedbackMs": 6372,
+      "feedbackChunks": 34,
+      "elapsedMs": 8133,
+      "phase": "active",
+      "feedback": {
+        "topic": "任务与验收",
+        "status": "met",
+        "summary": "理解到位：能解析不等于完成，还需检查字段、类型、枚举、长度及跨字段规则；并能指出语义错误需对照原文与标签核验。",
+        "criterion": "检查结构及可机械判定的业务规则；区分这些检查与分类、摘要是否忠于原文的语义核验。",
+        "path": "content/prompt-design/task-specification.md",
+        "anchor": "版本-4加验收标准",
+        "answer": "JSON能解析只代表格式合法，还要校验字段集合、类型、枚举、摘要长度及跨字段规则，比如投诉或high必须转人工，其他情况为false，invalid的固定值也要核对。但即使都满足，模型仍可能把已恢复故障标high，或捏造摘要。离线用期望标签对照，线上结合工单原文和可信资料做人工核验，不能只信合法JSON。"
+      }
+    },
+    {
+      "chapter": "prompt-design",
+      "question": 2,
+      "firstFeedbackMs": 8000,
+      "feedbackChunks": 20,
+      "elapsedMs": 9339,
+      "phase": "active",
+      "feedback": {
+        "topic": "提示测试",
+        "status": "met",
+        "summary": "你正确区分了模拟与真实评测，并明确开发样例与独立验收集的分离要求。",
+        "criterion": "模拟只验证检查装置；实际比较需固定输入与验收条件、多次运行、逐例记录，并把开发回归集与未参与迭代的最终评测集分开。",
+        "path": "content/prompt-design/prompt-testing-versioning.md",
+        "anchor": "模拟输出不等于模型评测通过",
+        "answer": "手写预置输出验证的是检查装置和记录逻辑，不能证明真实模型或提示有效。要固定输入、验收标准和提示版本，实际调用选定的模型并记录版本、参数和日期，多次运行、逐样例比较，聚合通过率可能掩盖旧例回归。参与改提示的样例属于开发回归集，最终验收应另留未参与迭代、无近重复泄漏的样本。"
+      }
+    },
+    {
+      "chapter": "prompt-design",
+      "question": 3,
+      "firstFeedbackMs": 7922,
+      "feedbackChunks": 34,
+      "elapsedMs": 9952,
+      "phase": "completed",
+      "feedback": {
+        "topic": "不可信输入",
+        "status": "met",
+        "summary": "理解正确：你区分了声明与安全边界，认识到有限校验不保证语义，并指出程序外校验、最小权限与秘密隔离来限制实际影响。",
+        "criterion": "分隔符与声明不是安全保证；在模型之外校验并限制能力、避免暴露秘密，同时承认有限过滤不能保证语义正确。",
+        "path": "content/prompt-design/untrusted-input.md",
+        "anchor": "本章的基本防线程序不当传声筒",
+        "answer": "工单和标签是待处理资料，分隔符或system声明有助于区分，但文本约定不是权限隔离，模型仍可能遵从恶意指令。程序在模型外校验契约并有限过滤，不能因此保证语义正确，合法错分类仍需核验原文或人工抽查。分诊只需要生成分类JSON，不给它查询客户数据或发邮件的工具，不把密钥与客户秘密放入上下文，限制被骗后实际能执行的影响。"
+      }
+    }
+  ],
+  "outcome": "mastered",
+  "score": 100,
+  "balance": 6,
+  "rewards": [
+    "llm-foundations",
+    "prompt-design"
+  ],
+  "restored": true
+}
